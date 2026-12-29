@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>About Us | FindMeGH.com</title>
+<link rel="icon" href="images/fm short.png" type="image/png">
+
+<style>
+/* =====================================================
+1. GENERAL RESET
+===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: transparent !important;
+    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   ANIMATED BACKGROUND - AURORA MESH STYLE
+===================================================== */
+.bg-animation {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: linear-gradient(
+        125deg,
+        #eef7f2 0%,
+        #e2f3ea 25%,
+        #fbf6df 50%,
+        #e6f5ed 75%,
+        #f2f9f5 100%
+    );
+    background-size: 320% 320%;
+    animation: auroraShift 16s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes auroraShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.bg-blob {
+    position: absolute;
+    border-radius: 42% 58% 62% 38% / 45% 40% 60% 55%;
+    filter: blur(80px);
+    opacity: 0.35;
+    will-change: transform, border-radius;
+}
+
+.blob1 {
+    width: 460px;
+    height: 460px;
+    background: #008c45;
+    top: -140px;
+    left: -120px;
+    animation: morphDrift1 20s ease-in-out infinite;
+}
+
+.blob2 {
+    width: 420px;
+    height: 420px;
+    background: #ffd700;
+    bottom: -120px;
+    right: -100px;
+    animation: morphDrift2 24s ease-in-out infinite;
+}
+
+.blob3 {
+    width: 340px;
+    height: 340px;
+    background: #00a854;
+    top: 38%;
+    left: 52%;
+    animation: morphDrift1 18s ease-in-out infinite reverse;
+}
+
+.blob4 {
+    width: 280px;
+    height: 280px;
+    background: #c9a227;
+    top: 12%;
+    right: 12%;
+    animation: morphDrift2 22s ease-in-out infinite reverse;
+}
+
+.blob5 {
+    width: 260px;
+    height: 260px;
+    background: #006b35;
+    bottom: 20%;
+    left: 8%;
+    opacity: 0.25;
+    animation: morphDrift1 26s ease-in-out infinite;
+}
+
+@keyframes morphDrift1 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        border-radius: 42% 58% 62% 38% / 45% 40% 60% 55%;
+    }
+    50% {
+        transform: translate(65px, 45px) rotate(18deg) scale(1.1);
+        border-radius: 58% 42% 38% 62% / 55% 60% 40% 45%;
+    }
+}
+
+@keyframes morphDrift2 {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        border-radius: 55% 45% 40% 60% / 50% 58% 42% 50%;
+    }
+    50% {
+        transform: translate(-70px, -40px) rotate(-16deg) scale(1.08);
+        border-radius: 40% 60% 55% 45% / 42% 48% 52% 58%;
+    }
+}
+
+/* =====================================================
+   PAGE ENTRANCE ANIMATION
+===================================================== */
+@keyframes glideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =====================================================
+   LEFT FLOATING BRAND BADGE
+===================================================== */
+.about-left-brand {
+    position: fixed;
+    left: 18px;
+    top: 24px;
+    z-index: 50;
+    padding: 8px 12px;
+    border-radius: 16px;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-left-brand:hover {
+    transform: translateY(-2px);
+    box-shadow: none;
+}
+
+.about-left-brand img {
+    display: block;
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =====================================================
+2. ABOUT SECTION - TRANSPARENT BACKGROUND
+===================================================== */
+.about-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 65px 5%;
+    background: transparent !important;
+    color: #183b2b;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.about-section::before,
+.about-section::after {
+    content: none !important;
+    display: none !important;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* =====================================================
+3. ABOUT HEADING
+===================================================== */
+.about-heading {
+    text-align: center;
+    margin-bottom: 25px;
+    animation: glideUpFade 0.8s cubic-bezier(.22,.61,.36,1) both;
+}
+
+.about-heading h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    color: #008c45;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.10);
+}
+
+.about-heading p {
+    color: #244b37;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* =====================================================
+4. PS1 TECHNOLOGIES LOGO
+   NEW STYLE: PENDULUM TILT + SOFT GLOW PULSE
+===================================================== */
+.logo-stage {
+    width: 100%;
+    max-width: 300px;
+    margin: 15px auto 45px;
+    padding: 12px;
+    perspective: 1200px;
+    animation: glideUpFade 0.9s cubic-bezier(.22,.61,.36,1) 0.12s both;
+}
+
+.logo-3d {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transform-origin: center top;
+    animation: pendulumGlow 5.5s ease-in-out infinite;
+    will-change: transform, filter;
+    overflow: hidden;
+}
+
+.logo-3d img {
+    display: block;
+    width: 100%;
+    max-height: 145px;
+    height: auto;
+    object-fit: contain;
+    background: transparent !important;
+    border: none;
+    transform: translateZ(20px);
+}
+
+/* PENDULUM + GLOW MOVEMENT */
+@keyframes pendulumGlow {
+    0%, 100% {
+        transform: rotateZ(-2deg) rotateY(-4deg) scale(1);
+        filter: drop-shadow(0 10px 10px rgba(0,0,0,.14))
+                drop-shadow(0 0 8px rgba(0,140,69,.18));
+    }
+    50% {
+        transform: rotateZ(2deg) rotateY(4deg) scale(1.04);
+        filter: drop-shadow(0 14px 16px rgba(0,80,40,.22))
+                drop-shadow(0 0 20px rgba(255,215,0,.35));
+    }
+}
+
+/* MOVING LIGHT REFLECTION */
+.logo-3d::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        115deg,
+        transparent,
+        rgba(255,255,255,.85),
+        transparent
+    );
+    transform: skewX(-22deg);
+    animation: logoSweep 5.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes logoSweep {
+    0%, 25% { left: -130%; }
+    70%, 100% { left: 160%; }
+}
+
+/* =====================================================
+5. ABOUT CONTENT GRID
+===================================================== */
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 25px;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* =====================================================
+6. LIGHT GLASS ABOUT CARDS
+===================================================== */
+.about-card {
+    padding: 30px;
+    background: rgba(255,255,255,.68) !important;
+    border: 1px solid rgba(0,140,69,.22);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.07),
+        inset 0 1px 0 rgba(255,255,255,.8);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    animation: glideUpFade 0.9s cubic-bezier(.22,.61,.36,1) 0.22s both;
+}
+
+.about-card:nth-child(2) {
+    animation-delay: 0.34s;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(0,80,40,.13);
+    border-color: rgba(0,140,69,.5);
+}
+
+.about-card h2 {
+    color: #008c45;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.about-card p {
+    color: #35483d;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+/* =====================================================
+7. MARKETPLACE SERVICES
+===================================================== */
+.service-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-gap: 12px;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.service-item {
+    padding: 14px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid rgba(0,140,69,.15);
+    border-left: 4px solid #008c45;
+    border-radius: 12px;
+    color: #244b37;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: .3s ease;
+}
+
+.service-item:hover {
+    background: rgba(255,215,0,.22);
+    border-color: #d5aa00;
+    transform: translateX(5px);
+}
+
+/* =====================================================
+8. MANAGEMENT AND LEADERSHIP
+===================================================== */
+.management {
+    margin-top: 50px;
+    text-align: center;
+    animation: glideUpFade 0.9s cubic-bezier(.22,.61,.36,1) 0.4s both;
+}
+
+.management h2 {
+    color: #008c45;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-gap: 25px;
+    gap: 25px;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* MANAGEMENT PROFILE CARD */
+.management-card {
+    padding: 30px 20px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(0,140,69,.25);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0,0,0,.07);
+    transition: .4s ease;
+}
+
+.management-card:hover {
+    transform: translateY(-8px);
+    border-color: #008c45;
+    box-shadow: 0 16px 35px rgba(0,80,40,.15);
+}
+
+/* =====================================================
+9. CEO AND DIRECTOR PROFILE PICTURES
+   PICTURES DIRECTLY ON THE CARDS
+===================================================== */
+.person-photo-frame {
+    width: 100%;
+    height: 230px;
+    margin: 0 auto 18px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    transition: transform .4s ease;
+}
+
+.management-card:hover .person-photo-frame {
+    transform: scale(1.02);
+}
+
+.person-photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border: none;
+    border-radius: 0;
+}
+
+/* MANAGEMENT TEXT */
+.management-card h3 {
+    color: #17432d;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.management-card p {
+    color: #008c45;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.management-card small {
+    color: #526358;
+    font-size: 12px;
+}
+
+.management-description {
+    margin-top: 25px;
+    color: #35483d;
+    line-height: 1.9;
+}
+
+.management-description strong {
+    color: #008c45;
+}
+
+/* =====================================================
+10. CONTACT INFORMATION
+===================================================== */
+.contact-box {
+    margin-top: 45px;
+    padding: 35px 20px;
+    text-align: center;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(0,140,69,.25);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0,0,0,.07);
+    animation: glideUpFade 0.9s cubic-bezier(.22,.61,.36,1) 0.5s both;
+}
+
+.contact-box h2 {
+    color: #008c45;
+    margin-bottom: 20px;
+}
+
+.contact-box p {
+    color: #35483d;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.contact-box a {
+    color: #176c40;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.contact-box a:hover {
+    color: #c49a00;
+    text-decoration: underline;
+}
+
+.contact-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 30px;
+    background: #008c45;
+    color: white !important;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,140,69,.2);
+    transition: .3s;
+}
+
+.contact-button:hover {
+    background: #006b35;
+    transform: translateY(-3px);
+    text-decoration: none !important;
+}
+
+/* =====================================================
+11. ABOUT FOOTER
+===================================================== */
+.about-footer {
+    text-align: center;
+    padding-top: 30px;
+    color: #35483d;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.about-footer strong {
+    color: #008c45;
+}
+
+/* =====================================================
+12. FINDMEGH CHATBOT
+===================================================== */
+
+/* CHAT BUTTON */
+.chat-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 50%;
+    background: #008c45;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 999998;
+    box-shadow: 0 5px 18px rgba(0,0,0,.25);
+    transition: .3s;
+    padding: 0;
+}
+
+.chat-button:hover {
+    transform: scale(1.1);
+    background: #006b35;
+}
+
+/* CHAT WINDOW */
+.chat-box {
+    position: fixed;
+    right: 20px;
+    bottom: 90px;
+    width: 330px;
+    height: 450px;
+    max-width: calc(100vw - 30px);
+    max-height: calc(100dvh - 110px);
+    background: white !important;
+    color: #222;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+    z-index: 999999;
+    display: none;
+    flex-direction: column;
+}
+
+/* CHAT HEADER */
+.chat-header {
+    background: linear-gradient(135deg,#003b1f,#008c45);
+    color: white;
+    padding: 14px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-header-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+/* CHAT AVATAR */
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ffd700;
+    border: 2px solid #ffd700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+.chat-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* CHAT TITLE */
+.chat-title {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.chat-status {
+    font-size: 11px;
+    opacity: .85;
+    margin-top: 3px;
+}
+
+.chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 4px;
+}
+
+/* CHAT MESSAGES */
+.chat-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #f5f7f5;
+}
+
+.bot-message {
+    background: white;
+    color: #222;
+    padding: 10px 12px;
+    border-radius: 14px 14px 14px 4px;
+    margin-bottom: 10px;
+    width: fit-content;
+    max-width: 82%;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: 0 2px 5px rgba(0,0,0,.08);
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    background: #008c45;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 14px 14px 4px 14px;
+    margin: 0 0 10px auto;
+    width: fit-content;
+    max-width: 82%;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* QUICK REPLIES */
+.quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+    background: white;
+    border-top: 1px solid #eee;
+}
+
+.quick-replies button {
+    border: 1px solid #008c45;
+    background: white;
+    color: #008c45;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.quick-replies button:hover {
+    background: #008c45;
+    color: white;
+}
+
+/* CHAT INPUT */
+.chat-input-area {
+    display: flex;
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.chat-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 13px;
+    background: white;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+.chat-send {
+    width: 50px;
+    flex-shrink: 0;
+    border: none;
+    background: #008c45;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.chat-send:hover {
+    background: #006b35;
+}
+
+/* WHATSAPP LINK */
+.chat-whatsapp-link {
+    display: inline-block;
+    background: #25D366;
+    color: white !important;
+    padding: 8px 14px;
+    border-radius: 20px;
+    text-decoration: none !important;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* =====================================================
+13. TABLET RESPONSIVENESS
+===================================================== */
+@media(max-width:1024px) {
+    .about-left-brand {
+        position: static;
+        display: inline-flex;
+        margin: 18px 0 0 5%;
+    }
+}
+
+@media(max-width:768px) {
+    .about-section {
+        padding: 35px 5% 50px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .logo-stage {
+        max-width: 270px;
+        margin-bottom: 30px;
+    }
+
+    .management-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .blob1, .blob2 {
+        width: 300px;
+        height: 300px;
+    }
+
+    .blob3, .blob4 {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+/* =====================================================
+14. MOBILE RESPONSIVENESS
+===================================================== */
+@media(max-width:600px) {
+    .about-left-brand img {
+        width: 125px;
+    }
+
+    .about-section {
+        padding: 30px 4% 40px;
+    }
+
+    .about-heading h1 {
+        font-size: 32px;
+    }
+
+    .about-heading p {
+        font-size: 14px;
+    }
+
+    .logo-stage {
+        max-width: 230px;
+        margin-bottom: 25px;
+    }
+
+    .logo-3d img {
+        max-height: 115px;
+    }
+
+    .about-card {
+        padding: 23px 18px;
+    }
+
+    .about-card h2 {
+        font-size: 21px;
+    }
+
+    .service-list {
+        grid-template-columns: 1fr;
+    }
+
+    .management-card {
+        padding: 25px 15px;
+    }
+
+    .person-photo-frame {
+        width: 100%;
+        height: 210px;
+    }
+
+    .contact-box {
+        padding: 25px 15px;
+    }
+
+    .chat-button {
+        width: 52px;
+        height: 52px;
+        right: 12px;
+        bottom: 12px;
+        font-size: 23px;
+    }
+
+    .chat-box {
+        right: 10px;
+        bottom: 75px;
+        width: calc(100vw - 20px);
+        height: 430px;
+        max-height: calc(100dvh - 90px);
+        border-radius: 16px;
+    }
+}
+
+/* =====================================================
+15. SMALL PHONES
+===================================================== */
+@media(max-width:380px) {
+    .about-section {
+        padding: 30px 12px;
+    }
+
+    .about-heading h1 {
+        font-size: 27px;
+    }
+
+    .logo-stage {
+        max-width: 205px;
+    }
+
+    .about-card {
+        padding: 18px 15px;
+    }
+
+    .management-card h3 {
+        font-size: 17px;
+    }
+
+    .person-photo-frame {
+        width: 100%;
+        height: 190px;
+    }
+
+    .chat-box {
+        height: 400px;
+    }
+
+    .chat-header {
+        padding: 11px;
+    }
+
+    .chat-messages {
+        padding: 10px;
+    }
+
+    .chat-title {
+        font-size: 12px;
+    }
+
+    .chat-status {
+        font-size: 10px;
+    }
+}
+/* Card spacing for older phone browsers without CSS Grid */
+@supports not (display: grid) {
+    .about-card,
+    .management-card {
+        margin-bottom: 25px;
+    }
+
+    .service-item {
+        margin-bottom: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="bg-animation">
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div class="bg-blob blob3"></div>
+    <div class="bg-blob blob4"></div>
+    <div class="bg-blob blob5"></div>
+</div>
+
+<!-- LEFT FLOATING BRAND LOGO -->
+<a
+    href="index.html"
+    class="about-left-brand"
+    title="FindMeGH by ps1Technologies — Return to homepage">
+    <img
+        src="images/full transparent_about.PNG"
+        alt="FindMe | Market"
+    >
+</a>
+
+<!-- =====================================================
+     FINDMEGH ABOUT US SECTION
+===================================================== -->
+<section class="about-section" id="about">
+<div class="about-container">
+
+    <!-- ABOUT HEADING -->
+    <div class="about-heading">
+        <h1><u>ABOUT US</u></h1>
+        <p>
+            Welcome to <strong>FindMeGh.com</strong>
+            <br>
+            Connecting People, Places & Opportunities Across Ghana.
+        </p>
+    </div>
+
+    <!-- =================================================
+         PS1 TECHNOLOGIES LOGO
+    ================================================== -->
+    <div class="logo-stage">
+        <div class="logo-3d">
+            <img
+                src="images/ps1techLogonn.png"
+                alt="ps1Technologies"
+            >
+        </div>
+    </div>
+
+    <!-- =================================================
+         ABOUT CONTENT
+    ================================================== -->
+    <div class="about-content">
+
+        <!-- WHO WE ARE -->
+        <div class="about-card">
+            <h2>Who We Are</h2>
+
+            <p>
+                FindMeGh | Market is an innovative Ghanaian online
+                marketplace platform designed to connect
+                people with businesses, services,
+                opportunities and essential information
+                across Ghana.
+            </p>
+
+            <p>
+                Our mission is to make finding products,
+                services, institutions and opportunities
+                easier, faster and more convenient.
+            </p>
+
+            <p>
+                We provide businesses, service providers
+                and individuals with an opportunity to
+                promote what they offer and reach a
+                wider audience through our marketplace.
+            </p>
+        </div>
+
+        <!-- OUR SERVICES -->
+        <div class="about-card">
+            <h2>What You Can Find Here</h2>
+
+            <p>
+                FindMeGh Marketplace brings different
+                services and opportunities together
+                under one platform.
+            </p>
+
+            <div class="service-list">
+                <div class="service-item">🛒 Market People</div>
+                <div class="service-item">🏦 Financial Institutions</div>
+                <div class="service-item">💇 Beauty / Salon</div>
+                <div class="service-item">🏨 Hotels and Hostels</div>
+                <div class="service-item">📄 Passports</div>
+                <div class="service-item">📜 Birth Certificates</div>
+                <div class="service-item">🏢 Registry Services</div>
+                <div class="service-item">🌍 Many More Services</div>
+            </div>
+
+            <p>
+                And many more! You can promote your
+                products and services on the
+                <strong>FindMeGh | Market platform.</strong>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- =================================================
+         MANAGEMENT AND LEADERSHIP
+    ================================================== -->
+    <div class="management">
+        <h2>Our Leadership</h2>
+
+        <div class="management-grid">
+
+            <!-- CEO PROFILE -->
+            <div class="management-card">
+                <div class="person-photo-frame">
+                    <img
+                        src="images/kofireed2.PNG"
+                        alt="Abraham Amponsah Kofi - CEO"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>Abraham Amponsah Kofi</h3>
+                <p>Chief Executive Officer (CEO)</p>
+
+                <small>
+                    ps1Technologies / FindMeGH.com
+                </small>
+            </div>
+
+            <!-- DIRECTOR PROFILE -->
+            <div class="management-card">
+                <div class="person-photo-frame">
+                    <img
+                        src="images/director.jpg"
+                        alt="Gabriel Yankey - Director"
+                        loading="lazy"
+                    >
+                </div>
+
+                <h3>Gabriel Yankey</h3>
+                <p>Director</p>
+
+                <small>
+                    ps1Technologies / FindMeGh.com
+                </small>
+            </div>
+
+        </div>
+
+        <p class="management-description">
+            Founded by
+            <strong>ps1Technologies</strong>,
+            the technology foundation behind FindMeGh.com | Market Platform
+        </p>
+    </div>
+
+    <!-- =================================================
+         CONTACT INFORMATION
+    ================================================== -->
+    <div class="contact-box">
+        <h2>Get In Touch With Us</h2>
+
+        <p>
+            📧 Email:
+            <a href="mailto:maslowkofi.36@gmail.com">
+                maslowkofi.36@gmail.com
+            </a>
+        </p>
+
+        <!-- FIRST WHATSAPP NUMBER -->
+        <p>
+            📞 WhatsApp:
+            <a
+                href="https://wa.me/233248711112"
+                target="_blank"
+                rel="noopener noreferrer">
+                +233 248 711 112
+            </a>
+        </p>
+
+        <!-- SECOND WHATSAPP NUMBER -->
+        <p>
+            📞 WhatsApp:
+            <a
+                href="https://wa.me/233240395111"
+                target="_blank"
+                rel="noopener noreferrer">
+                +233 240 395 111
+            </a>
+        </p>
+
+        <a
+            href="findme_contactform.html"
+            id="contactUsBtn"
+            class="contact-button"
+            title="Open the FindMeGh Contact Us form to send a message on WhatsApp"
+            onclick="return findme_contactform(event);">
+            CONTACT US
+        </a>
+    </div>
+
+    <!-- =================================================
+         ABOUT FOOTER
+    ================================================== -->
+    <div class="about-footer">
+        <p>
+            © 2026 <strong>FindMeGh.com</strong>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Powered By <strong>ps1Technologies</strong>
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- =====================================================
+     FINDMEGH CHATBOT
+===================================================== -->
+
+<!-- CHAT BUTTON -->
+<button
+    class="chat-button"
+    id="chatButton"
+    onclick="toggleChat()"
+    aria-label="Open chat"
+    title="chat us">
+    💬
+</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-box" id="chatBox">
+
+    <!-- CHAT HEADER -->
+    <div class="chat-header" title="FindMeGh Assistant header">
+
+        <div class="chat-header-left">
+
+            <div class="chat-avatar" title="FindMeGh Assistant avatar">
+                <img
+                    src="images/kofiS.PNG"
+                    alt="FindMeGh Assistant"
+                    onerror="this.style.display='none'; this.parentElement.textContent='👤';"
+                >
+            </div>
+
+            <div>
+                <div class="chat-title">
+                    FindMeGh Assistant
+                    <br>
+                    <span style="font-size:10px;font-weight:normal;opacity:.9;">
+                        Powered by ps1Technologies
+                    </span>
+                </div>
+
+                <div class="chat-status" title="Assistant availability status">
+                    ● Online • Ready to help
+                </div>
+            </div>
+
+        </div>
+
+        <button
+            class="chat-close"
+            onclick="toggleChat()"
+            aria-label="Close chat"
+            title="Close chat window">
+            ×
+        </button>
+
+    </div>
+
+    <!-- CHAT MESSAGES -->
+    <div class="chat-messages" id="chatMessages" title="Chat conversation history">
+        <div class="bot-message">
+            👋 Hello! good day, Welcome to <strong>FindMeGh | Market Platform.</strong>
+            <br><br>
+            I am your virtual assistant. How can I help you today?
+        </div>
+    </div>
+
+    <!-- QUICK REPLIES -->
+    <div class="quick-replies">
+
+        <button
+                onclick="quickMessage('What is FindMeGh?')">
+
+                FindMeGh
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('What services do you offer?')">
+
+                Services
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('How can I contact you?')">
+
+                Contact
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('Help')">
+
+                Help
+
+            </button>
+			
+            <button
+            onclick="quickMessage('Talk to management')">
+
+            Talk To Management
+			
+        </button>
+
+    </div>
+
+    <!-- CHAT INPUT -->
+    <div class="chat-input-area">
+
+        <input
+                type="text"
+                id="chatInput"
+                class="chat-input"
+                placeholder="Type a message..."
+                autocomplete="off"
+                onkeydown="handleEnter(event)">
+
+
+            <button
+                class="chat-send"
+                onclick="sendMessage()"
+                aria-label="Send message">
+
+                ➤
+
+            </button>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT - FINDMEGH NAVIGATION & CHATBOT
+===================================================== -->
+<script>
+
+/* =====================================================
+   CALL FINDMECONTACTFORM
+===================================================== */
+function FindMeContactForm(event) {
+    const targetUrl = "ps1Tech/FindMeContactForm.html";
+    if (event && event.currentTarget && event.currentTarget.href) {
+        window.location.href = event.currentTarget.href;
+        return false;
+    }
+    window.location.href = targetUrl;
+    return false;
+}
+
+/* =====================================================
+   OPEN / CLOSE CHAT
+===================================================== */
+function toggleChat() {
+    const chatBox = document.getElementById("chatBox");
+
+    if (chatBox.style.display === "flex") {
+        chatBox.style.display = "none";
+    } else {
+        chatBox.style.display = "flex";
+        document.getElementById("chatInput").focus();
+        scrollChat();
+    }
+}
+
+/* =====================================================
+   SEND MESSAGE
+===================================================== */
+function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
+
+    if (message === "") return;
+
+    addUserMessage(message);
+    input.value = "";
+
+    setTimeout(function() {
+        botReply(message);
+    }, 500);
+}
+
+/* =====================================================
+   ENTER KEY
+===================================================== */
+function handleEnter(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendMessage();
+    }
+}
+
+/* =====================================================
+   USER MESSAGE
+===================================================== */
+function addUserMessage(message) {
+    const messages = document.getElementById("chatMessages");
+    const div = document.createElement("div");
+
+    div.className = "user-message";
+    div.textContent = message;
+
+    messages.appendChild(div);
+    scrollChat();
+}
+
+/* =====================================================
+   BOT MESSAGE
+===================================================== */
+function addBotMessage(message) {
+    const messages = document.getElementById("chatMessages");
+    const div = document.createElement("div");
+
+    div.className = "bot-message";
+    div.innerHTML = message;
+
+    messages.appendChild(div);
+    scrollChat();
+}
+
+/* =====================================================
+   WHATSAPP HUMAN SUPPORT
+===================================================== */
+const chatWhatsAppNumber = "233248711112";
+
+let lastUserQuestion = "";
+
+function wantsHuman(text) {
+    const words = [
+        "person",
+        "human",
+        "agent",
+        "someone",
+        "staff",
+        "support",
+        "whatsapp",
+        "talk to",
+        "speak to",
+        "chat with"
+    ];
+
+    return words.some(function(word) {
+        return text.includes(word);
+    });
+}
+
+/* WHATSAPP SUPPORT LINK */
+function humanChatLink() {
+    const text = lastUserQuestion
+        ? "Hello, I was chatting on FindMeGh.com. My question: " + lastUserQuestion
+        : "Hello, I was chatting on FindMeGh.com and I would like to talk to someone.";
+
+    return "https://wa.me/" +
+        chatWhatsAppNumber +
+        "?text=" +
+        encodeURIComponent(text);
+}
+
+/* =====================================================
+   FINDMEGH BOT RESPONSES
+===================================================== */
+function botReply(message) {
+    const text = message.toLowerCase();
+
+    /* TALK TO A PERSON */
+    if (wantsHuman(text)) {
+        addBotMessage(
+             "<strong>Sure!</strong> 😊 You can talk directly to our team on WhatsApp."
+            + "<br><br>"
+            + "<a href='" + humanChatLink() + "' "
+            + "target='_blank' rel='noopener noreferrer' "
+            + "class='chat-whatsapp-link'>"
+            + "💬 Chat on WhatsApp"
+            + "</a>"
+        );
+
+        return;
+    }
+
+    lastUserQuestion = message;
+
+    /* GREETINGS */
+    if (
+        text.includes("hello")||
+        text.includes("hi") ||
+        text.includes("hey")||
+		text.includes("sup")||
+		text.includes("good afternoon")||
+		text.includes("afternoon")||
+		text.includes("good morning")||
+		text.includes("morning")||
+		text.includes("good day")||
+		text.includes("good evening")||
+		text.includes("evening")||
+		text.includes("👋")||
+		text.includes("buddy")
+    ) {
+        addBotMessage(
+            "👋 Hello! good day, Welcome to <strong>FindMeGh | Market Platform.</strong>"
+            + "<br><br>"
+            + "I am your virtual assistant. How can I help you today?"
+        );
+    }
+
+    /* ABOUT FINDMEGH */
+    else if (
+        text.includes("findmegh")||
+		text.includes("findmegh.com")||
+		text.includes("findme")||
+		text.includes("findme market")||
+		text.includes("about")||
+		text.includes("who are you")||
+        text.includes("what is findmegh")
+            ) 
+	{
+        addBotMessage(
+            "<strong><u>FindMeGh | Market</u></strong> is a Ghanaian marketplace platform."
+            + "<br><br>"
+            + "We connect people, places, businesses and opportunities across Ghana."
+            + "<br><br>"
+            + "Our aim is to make discovering and promoting goods and services across Ghana - making it easier and faster to <strong> Find.</strong>"
+        );
+    }
+
+    /* MARKETPLACE SERVICES */
+    else if (
+        text.includes("service") ||
+        text.includes("services") ||
+        text.includes("marketplace") ||
+        text.includes("offer") ||
+        text.includes("category") ||
+        text.includes("categories")
+           ) 
+	
+	{
+        addBotMessage(
+            "Here are some services you can explore on <strong><u>FindMeGh | Market:</u></strong>"
+            + "<br><br>"
+            + "🛒 General Market Promo"
+            + "<br>"
+            + "🏦 Financial Institutions"
+            + "<br>"
+            + "💇 Beauty / Salon"
+            + "<br>"
+            + "🏨 Hotels and Hostels"
+            + "<br>"
+            + "📄 Passports & Birth Certificates"
+            + "<br>"
+            + "🏢 Registry Services"
+			+ "<br>"
+            + "🛺 🚘 Buy & Sell Cars and Keke (Pragyia)"
+			+ "<br>"
+            + "🏗️ Find Contractors"
+			+ "<br>"
+            + "🏛️ Buy & Sell Lands And Buildings (Properties)"
+			+ "<br>"
+            + "🏣 Find The Best Schools, Students Propectus, Campuses Near You"
+			+ "<br>"
+            + "🐄🌱 Buy & Sell Your Farm Produce"
+			+ "<br>"
+            + "👨‍🔧 Locate Mechanic & Car Spraying Shops"
+			+ "<br>"
+            + "‍‍👨‍⚕️ Explore Job Offers, Employment and Employees"
+			+ "<br>"
+            + "💃 Discover The Best Fashion & Boutique, Designers Near You And Across Ghana"
+			+ "<br>"
+            + "👨‍🎓 The Best Remedial Schools & NOV/DEC Registeration, Home Teachers And Facilitators"
+			+ "<br>"
+            + "⚠️ And Many More On <strong>FindMeGh.com | Market..</strong>"
+			
+        );
+    }
+
+    /* CONTACT */
+    else if (
+        text.includes("contact") ||
+        text.includes("phone") ||
+        text.includes("email") ||
+        text.includes("reach") ||
+		text.includes("📞")
+        ) 
+	
+	{
+        addBotMessage(
+            "📞 You can contact us through our Contact Us section:<br><br>" +
+
+            "WhatsApp: <a href='https://wa.me/233248711112' target='_blank' rel='noopener noreferrer'>+233248711112</a><br>" +
+
+            "WhatsApp: <a href='https://wa.me/233240395111' target='_blank' rel='noopener noreferrer'>+233240395111</a><br>" +
+
+            "Phone: <a href='tel:+233502423016'>+233502423016</a><br>" +
+
+            "Email: <a href='mailto:malowkofi.36@gmail.com'>malowkofi.36@gmail.com</a>"
+        );
+    }
+
+    /* HELP */
+    else if (text.includes("help")) {
+        addBotMessage(
+            "I can help you learn about <strong><u>FindMeGh | Market,</u></strong> our services and how to navigate the website. You can also ask to speak with the management."
+        );
+    }
+
+    /* THANK YOU */
+    else if (text.includes("thank")|| text.includes("great")|| text.includes("👍")|| text.includes("✊")|| text.includes("🙌")||text.includes("good")||text.includes("ok")) {
+        addBotMessage("<strong>You're welcome!</strong> 😊 I'm glad you got what you were looking for..");
+    }
+
+    /* DEFAULT */
+    else {
+        addBotMessage(
+		"<strong>Oop! 🤦‍ sorry.</strong> I can't assist you with what you are looking for. Try asking me about <strong>FindMeGh</strong>, <strong>Services</strong>, <strong>Contact</strong>, or <strong>Help</strong> or try talkig to management(Tap on-<strong>Talk To Management</strong> - button)");
+       
+    }
+}
+
+/* =====================================================
+   QUICK MESSAGE
+===================================================== */
+function quickMessage(message) {
+    const input = document.getElementById("chatInput");
+    input.value = message;
+    sendMessage();
+}
+
+/* =====================================================
+   SCROLL CHAT TO BOTTOM
+===================================================== */
+function scrollChat() {
+    const messages = document.getElementById("chatMessages");
+    messages.scrollTop = messages.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>

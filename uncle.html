@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SDASS Remedial School | NOV/DEC </title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+
+/* =====================================
+   GENERAL SETTINGS
+===================================== */
+
+:root {
+  --navy: #12296b;
+  --gold: #f6b820;
+  --teal: #14909a;
+  --red: #c8202f;
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --fg: #101a3a;
+  --muted: #4b567a;
+  --line: #d9deef;
+  --panel: rgba(255,255,255,.93);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+/* SCHOOL PHOTO BACKGROUND (full strength, no fade) */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("uncle/sdassbg2.jpg") center / cover no-repeat;
+}
+
+body {
+  background: transparent;
+  color: var(--fg);
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3 {
+  font-family: "Archivo", sans-serif;
+  line-height: 1.15;
+}
+
+.wrap {
+  width: 92%;
+  max-width: 1080px;
+  margin: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 22px 0;
+  border-bottom: 5px solid var(--gold);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* HEADER LOGO */
+
+.header-logo {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 3px;
+  border: 3px solid var(--gold);
+  transition: transform .25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .25s ease;
+  will-change: transform;
+}
+
+/* LARGE SCHOOL NAME */
+
+.brand {
+  font-family: "Archivo", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+/* LARGE SCHOOL LOCATION */
+
+.brand small {
+  display: block;
+  color: var(--gold);
+  font-family: "Archivo", sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  padding: 45px 0;
+}
+
+/* white panel behind the headline text so it reads clearly on the photo */
+
+.hero > div:first-child {
+  background: var(--panel);
+  padding: 28px;
+  border-radius: 14px;
+}
+
+.status {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 7px 14px;
+  border-radius: 5px;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: var(--navy);
+  margin: 18px 0;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  color: var(--teal);
+  display: block;
+}
+
+.hero .sub {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.hero .location {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* HERO IMAGE */
+
+.hero-image img {
+  width: 100%;
+  border-radius: 14px;
+  border-bottom: 8px solid var(--gold);
+  box-shadow: 0 8px 25px rgba(18,41,107,.15);
+}
+
+
+/* =====================================
+   CONTACT BANNER
+===================================== */
+
+.contact-band {
+  background: var(--navy);
+  color: white;
+  padding: 25px 0;
+  border-block: 4px solid var(--gold);
+}
+
+.contact-band p {
+  font-family: "Archivo", sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.contact-band strong {
+  color: var(--gold);
+}
+
+
+/* =====================================
+   GENERAL SECTIONS
+===================================== */
+
+section {
+  padding: 50px 0 10px;
+}
+
+/* section headings sit on small white panels */
+
+.eyebrow {
+  display: table;
+  background: var(--panel);
+  padding: 5px 12px;
+  border-radius: 6px;
+  color: var(--teal);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+section h2 {
+  display: table;
+  background: var(--panel);
+  padding: 8px 16px;
+  border-radius: 10px;
+  color: var(--navy);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  margin-top: 8px;
+}
+
+
+/* =====================================
+   FEATURES WITH SIDE IMAGE
+===================================== */
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.features ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 600;
+}
+
+/* CHECK ICON */
+
+.check {
+  background: var(--teal);
+  color: white;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+}
+
+/* FEATURE IMAGE */
+
+.feature-image {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.feature-image img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(18,41,107,.15);
+}
+
+
+/* =====================================
+   BIOMETRIC SECTION
+===================================== */
+
+.bio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.bio-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 25px 18px;
+  text-align: center;
+  transition: box-shadow .25s ease;
+}
+
+.bio-card:hover {
+  box-shadow: 0 8px 22px rgba(18,41,107,.12);
+}
+
+.bio-card .symbol {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.bio-card h3 {
+  color: var(--navy);
+  font-size: 1.05rem;
+  margin-bottom: 7px;
+}
+
+.bio-card p {
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+
+/* =====================================
+   PROMOTIONAL IMAGE GALLERY
+===================================== */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.poster {
+  background: var(--surface);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(18,41,107,.10);
+}
+
+.poster img {
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
+.poster h3 {
+  color: var(--navy);
+  text-align: center;
+  font-size: 1rem;
+  padding: 12px 5px 5px;
+}
+
+
+/* =====================================
+   SCHOOL LOCATION
+===================================== */
+
+.location-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 7px solid var(--gold);
+  border-radius: 10px;
+  margin-top: 25px;
+}
+
+.location-text {
+  padding: 30px;
+}
+
+.location-text h3 {
+  color: var(--navy);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.location-text p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+
+/* =====================================
+   FINAL MESSAGE
+===================================== */
+
+.tagline {
+  background: var(--panel);
+  border-radius: 14px;
+  margin: 40px 0;
+  text-align: center;
+  padding: 40px 10px;
+  font-family: "Archivo", sans-serif;
+  color: var(--navy);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 900;
+}
+
+.tagline small {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+  background: var(--navy);
+  color: white;
+  border-top: 5px solid var(--gold);
+  padding: 35px 0;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* WHATSAPP BUTTON */
+
+.wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #25d366;
+  color: #06311a;
+  text-decoration: none;
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  padding: 14px 26px;
+  border-radius: 50px;
+  box-shadow: 0 5px 18px rgba(37,211,102,.35);
+}
+
+.wa:hover {
+  filter: brightness(1.1);
+}
+
+/* FOOTER LOCATION */
+
+.footer-location {
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.footer-location span {
+  color: var(--gold);
+  margin-right: 5px;
+}
+
+/* COPYRIGHT */
+
+.footer-copy {
+  color: #d9deef;
+  font-size: .82rem;
+}
+
+
+/* =====================================
+   MOUSE ENTER POP-UP ANIMATION
+===================================== */
+
+@keyframes picturePopUp {
+
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  55% {
+    transform: translateY(-20px) scale(1.08);
+  }
+
+  100% {
+    transform: translateY(-12px) scale(1.05);
+  }
+
+}
+
+main img,
+.header-logo {
+  position: relative;
+  z-index: 2;
+  transition: transform .25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow .25s ease;
+  will-change: transform;
+}
+
+main img.pop-active,
+.header-logo.pop-active,
+main img:hover,
+.header-logo:hover {
+  z-index: 10;
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 18px 34px rgba(18, 41, 107, .28);
+}
+
+main img.pop-burst,
+.header-logo.pop-burst {
+  animation: picturePopUp .45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+
+/* =====================================
+   BOUNCING WHATSAPP BUTTON
+===================================== */
+
+@keyframes contactBounce {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+
+}
+
+.wa {
+  animation: contactBounce 1.8s ease-in-out infinite;
+}
+
+.wa:hover {
+  animation-play-state: paused;
+  transform: scale(1.08);
+}
+
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media(max-width: 800px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 32px 0;
+  }
+
+  .hero-image {
+    order: -1;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .feature-image img {
+    max-height: 500px;
+  }
+
+  .bio {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media(max-width: 520px) {
+
+  .wrap {
+    width: 92%;
+  }
+
+  header {
+    padding: 20px 0;
+  }
+
+  .header-content {
+    gap: 10px;
+  }
+
+  .header-logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .brand {
+    font-size: 1.55rem;
+    letter-spacing: 0;
+  }
+
+  .brand small {
+    font-size: .95rem;
+    letter-spacing: 1px;
+    margin-top: 7px;
+  }
+
+  .hero {
+    padding: 28px 0;
+  }
+
+  .hero > div:first-child {
+    padding: 20px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-image img {
+    max-height: 600px;
+  }
+
+  .bio {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding-top: 38px;
+  }
+
+  .contact-band {
+    padding: 22px 0;
+  }
+
+  .location-text {
+    padding: 22px;
+  }
+
+  .footer-location {
+    font-size: .85rem;
+  }
+
+  .footer-copy {
+    font-size: .75rem;
+  }
+
+  .wa {
+    font-size: 1rem;
+    padding: 12px 22px;
+  }
+
+}
+
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media(prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header>
+
+  <div class="wrap header-content">
+
+    <img
+      class="header-logo"
+      src="uncle/sdasslog.jpg"
+      alt="Seventh-Day Adventist Senior High School Bekwai crest">
+
+    <div class="brand">
+
+      SDASS Remedial School
+
+      <small>
+        SDA SHS, BEKWAI-ASHANTI
+      </small>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<main>
+
+
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
+<div class="wrap hero">
+
+  <div>
+
+    <span class="status">
+      Registration is ongoing
+    </span>
+
+    <h1>
+
+      Online Biometric
+
+      <span>NOV/DEC WAEC</span>
+
+      Registration
+
+    </h1>
+
+    <p class="sub">
+      For NOV/DEC 2026 (Private WASSCE)
+    </p>
+
+    <p class="location">
+      SDA Senior High School (SHS),
+      Bekwai-Ashanti, Ghana.
+    </p>
+
+  </div>
+
+
+  <!-- INSTRUCTOR IMAGE -->
+
+  <div class="hero-image">
+
+    <img
+      src="uncle/uncle1.jpeg"
+      alt="SDASS Remedial School biometric registration instructor">
+
+  </div>
+
+</div>
+
+
+<!-- =====================================
+     CONTACT BANNER
+===================================== -->
+
+<div class="contact-band">
+
+  <div class="wrap">
+
+    <p>
+
+      For your NOV/DEC registration contact
+
+      <strong>Mr. Samuel Oppong</strong>
+
+      at SDASS campus.
+
+    </p>
+
+  </div>
+
+</div>
+
+
+<div class="wrap">
+
+
+<!-- =====================================
+     FEATURES WITH SIDE IMAGE
+===================================== -->
+
+<section>
+
+  <div class="eyebrow">
+    What you get
+  </div>
+
+  <h2>
+    Register and prepare in one place
+  </h2>
+
+
+  <div class="features">
+
+
+    <!-- BENEFITS LIST -->
+
+    <ul>
+
+      <li>
+        <span class="check">✓</span>
+        Online &amp; biometric process
+      </li>
+
+      <li>
+        <span class="check">✓</span>
+        Expert tuition (remedial)
+      </li>
+
+      <li>
+        <span class="check">✓</span>
+        Experienced WAEC examiners
+      </li>
+
+      <li>
+        <span class="check">✓</span>
+        Mock exams &amp; study materials
+      </li>
+
+      <li>
+        <span class="check">✓</span>
+        Excellent results &amp; success rate
+      </li>
+
+    </ul>
+
+
+    <!-- IMAGE BESIDE THE TEXT -->
+
+    <div class="feature-image">
+
+      <img
+        src="uncle/uncle3.jpeg"
+        alt="SDASS Remedial School registration information">
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     BIOMETRIC REGISTRATION
+===================================== -->
+
+<section>
+
+  <div class="eyebrow">
+    Biometric registration
+  </div>
+
+  <h2>
+    Fast, secure and convenient
+  </h2>
+
+
+  <div class="bio">
+
+
+    <div class="bio-card">
+
+      <div class="symbol">
+        👆
+      </div>
+
+      <h3>
+        Fingerprint Registration
+      </h3>
+
+      <p>
+        Complete your registration with
+        biometric fingerprint scanning.
+      </p>
+
+    </div>
+
+
+    <div class="bio-card">
+
+      <div class="symbol">
+        🔒
+      </div>
+
+      <h3>
+        Secure &amp; Easy
+      </h3>
+
+      <p>
+        A guided registration process
+        from start to finish.
+      </p>
+
+    </div>
+
+
+    <div class="bio-card">
+
+      <div class="symbol">
+        🎓
+      </div>
+
+      <h3>
+        WAEC Registration
+      </h3>
+
+      <p>
+        Registration support for
+        NOV/DEC 2026 Private WASSCE.
+      </p>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     PROMOTIONAL POSTERS
+===================================== -->
+
+<section>
+
+  <div class="eyebrow">
+    Our registration campaign
+  </div>
+
+  <h2>
+    SDASS NOV/DEC 2026
+  </h2>
+
+
+  <div class="gallery">
+
+
+    <!-- FIRST POSTER -->
+
+    <div class="poster">
+
+      <img
+        src="uncle/ucle2.jpeg"
+        alt="SDASS NOV/DEC 2026 biometric registration poster">
+
+      <h3>
+        Online Biometric Registration
+      </h3>
+
+    </div>
+
+
+    <!-- SECOND POSTER -->
+
+    <div class="poster">
+
+      <img
+        src="uncle/uncle3.jpeg"
+        alt="SDASS Remedial School registration poster">
+
+      <h3>
+        Registration Is Ongoing!
+      </h3>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     SCHOOL LOCATION
+===================================== -->
+
+<section>
+
+  <div class="eyebrow">
+    Our location
+  </div>
+
+  <h2>
+    Visit us on campus
+  </h2>
+
+
+  <div class="location-card">
+
+    <div class="location-text">
+
+      <h3>
+        SDA Senior High School (SHS)
+      </h3>
+
+      <p>
+        📍 Bekwai-Ashanti, Ghana.
+      </p>
+
+      <p>
+        Registration and remedial tuition available.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     FINAL MESSAGE
+===================================== -->
+
+<div class="tagline">
+
+  ENROLL NOW FOR SUCCESS!
+
+  <small>
+    Empowering Students for Academic Excellence.
+  </small>
+
+</div>
+
+
+</div>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+  <div class="wrap footer-content">
+
+
+    <!-- WHATSAPP CONTACT BUTTON -->
+
+    <a
+      class="wa"
+      href="https://wa.me/233249211115"
+      target="_blank"
+      rel="noopener"
+      aria-label="Contact SDASS on WhatsApp">
+
+      <span>☏</span>
+
+      0249 211 115
+
+    </a>
+
+
+    <!-- SCHOOL LOCATION -->
+
+    <p class="footer-location">
+
+      <span>📍</span>
+
+      SDASS, BEKWAI-ASHANTI, GHANA
+
+    </p>
+
+
+    <!-- ADDITIONAL CONTACT -->
+
+    <p class="footer-copy">
+
+      Additional Contact: 0242 024 139
+
+    </p>
+
+
+    <!-- COPYRIGHT -->
+
+    <p class="footer-copy">
+
+      © 2026 SDASS Remedial School.
+      All Rights Reserved.
+
+    </p>
+
+
+  </div>
+
+</footer>
+
+<script>
+document.querySelectorAll("main img, .header-logo").forEach((img) => {
+  img.addEventListener("mouseenter", () => {
+    img.classList.remove("pop-burst");
+    void img.offsetWidth;
+    img.classList.add("pop-active", "pop-burst");
+  });
+
+  img.addEventListener("mouseleave", () => {
+    img.classList.remove("pop-active", "pop-burst");
+  });
+});
+</script>
+
+</body>
+</html>

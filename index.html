@@ -1,0 +1,6401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="description"
+        content="FindMeGH.com - Connecting People, Places & Opportunities Across Ghana"
+    >
+
+    <title>FindMeGh | Market - Connecting People, Places & Opportunities</title>
+    <link rel="icon" href="images/fm short.png" type="image/png">
+
+    <!-- FONT AWESOME (needed for the chat / phone / WhatsApp / email icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL RESET
+        ====================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            background-color: #222;
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            color: #fff;
+
+            transition: background-image 1s ease-in-out;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* =====================================================
+           DARK BACKGROUND OVERLAY
+        ====================================================== */
+
+        body::before {
+            content: "";
+
+            position: fixed;
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.45);
+
+            z-index: 0;
+
+            pointer-events: none;
+        }
+
+
+        header,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+
+
+        /* =====================================================
+           HEADER / NAVIGATION
+        ====================================================== */
+
+        header {
+            position: relative;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            z-index: 100;
+        }
+
+
+        .navbar {
+            width: 92%;
+
+            margin: 20px auto 0;
+
+            padding: 12px 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.2);
+
+            position: relative;
+        }
+
+
+        /* =====================================================
+           HAMBURGER BUTTON
+        ====================================================== */
+
+        .menu-toggle {
+
+            width: 45px;
+            height: 45px;
+
+            flex: 0 0 45px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #008c45;
+
+            color: #fff;
+
+            font-size: 27px;
+
+            line-height: 1;
+
+            cursor: pointer;
+
+            padding: 0;
+
+            transition:
+                background 0.3s ease,
+                transform 0.3s ease;
+        }
+
+
+        .menu-toggle:hover {
+
+            background: #006b35;
+
+            transform: scale(1.05);
+        }
+
+
+
+        /* =====================================================
+           MAIN LOGO
+        ====================================================== */
+
+        .logo {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+
+            position: static;
+
+            margin-right: auto;
+
+            color: #fff;
+        }
+
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        .logo img {
+            height: 30px;
+            width: auto;
+            vertical-align: middle;
+            margin-left: 6px;
+        }
+
+
+
+        /* =====================================================
+           MAIN NAVIGATION
+        ====================================================== */
+
+        .main-nav {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: flex-end;
+
+            gap: 12px;
+        }
+
+
+        .main-nav a {
+
+            position: relative;
+
+            color: #fff;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            transition:
+                color 0.3s ease,
+                background 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .main-nav a::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: 5px;
+
+            width: 0;
+
+            height: 2px;
+
+            background: #ffd700;
+
+            border-radius: 10px;
+
+            transform: translateX(-50%);
+
+            transition: width 0.3s ease;
+        }
+
+
+        .main-nav a:hover {
+
+            color: #ffd700;
+
+            background: rgba(255, 255, 255, 0.12);
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .main-nav a:hover::after {
+
+            width: 45%;
+        }
+
+
+
+        /* =====================================================
+           SIDEBAR
+        ====================================================== */
+
+        .sidebar {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 320px;
+
+            max-width: 85vw;
+
+            height: 100vh;
+            height: 100dvh;
+
+            background:
+                linear-gradient(
+                    180deg,
+					
+				                         	/*rgba(255, 215, 0, 0.15) transparent*/				
+                    rgba(0, 59, 31, 0.99),
+                    rgba(0, 107, 53, 0.98)
+
+                );
+
+            color: #fff;
+
+            z-index: 99998;
+
+            transform: translateX(-110%);
+
+            transition:
+                transform 0.35s ease;
+
+            overflow-y: auto;
+
+            box-shadow:
+                8px 0 30px rgba(0, 0, 0, 0.4);
+        }
+
+
+        .sidebar.active {
+
+            transform: translateX(0);
+        }
+
+
+
+        /* =====================================================
+           SIDEBAR HEADER
+        ====================================================== */
+
+        .sidebar-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 20px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.2);
+        }
+
+
+        .sidebar-logo {
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+
+        .sidebar-logo span {
+
+            color: #ffd700;
+        }
+
+
+
+        /* =====================================================
+           CLOSE SIDEBAR BUTTON
+        ====================================================== */
+
+        .close-sidebar {
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            color: #fff;
+
+            font-size: 30px;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            transition:
+                background 0.3s ease,
+                transform 0.3s ease;
+        }
+
+
+        .close-sidebar:hover {
+
+            background: #c00000;
+
+            transform: rotate(90deg);
+        }
+
+
+
+        /* =====================================================
+           SIDEBAR MENU
+        ====================================================== */
+
+        .sidebar-menu {
+
+            display: flex;
+
+            flex-direction: column;
+
+            padding: 20px 15px;
+        }
+
+
+        .sidebar-menu a {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 15px 18px;
+
+            margin-bottom: 8px;
+
+            color: #fff;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-size: 17px;
+
+            transition:
+                background 0.3s ease,
+                color 0.3s ease,
+                padding-left 0.3s ease;
+        }
+
+
+        .sidebar-menu a:hover {
+
+            background:
+                rgba(255, 215, 0, 0.15);
+
+            color: #ffd700;
+
+            padding-left: 25px;
+        }
+
+
+        .sidebar-icon {
+
+            width: 25px;
+
+            text-align: center;
+
+            flex-shrink: 0;
+        }
+
+
+
+        /* =====================================================
+           SIDEBAR OVERLAY
+        ====================================================== */
+
+        .sidebar-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(0, 0, 0, 0.6);
+
+            z-index: 99997;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+
+            transition:
+                opacity 0.35s ease,
+                visibility 0.35s ease;
+        }
+
+
+        .sidebar-overlay.active {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            pointer-events: auto;
+        }
+
+
+        body.sidebar-open {
+
+            overflow: hidden;
+        }
+
+
+
+        /* =====================================================
+           SEARCH AREA
+        ====================================================== */
+
+        .search-area {
+
+            width: 90%;
+
+            max-width: 1050px;
+
+            margin: 15px auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            position: relative;
+
+            z-index: 5;
+        }
+
+
+        .long-round-search {
+
+            position: relative;
+
+            display: block;
+
+            width: 68%;
+
+            max-width: 700px;
+
+            margin: 0;
+
+            padding: 14px 24px;
+
+            border: 3px solid #ccc;
+
+            border-radius: 50px;
+
+            font-size: 16px;
+
+            outline: none;
+
+            box-sizing: border-box;
+
+            background:
+                rgba(255, 255, 255, 0.95);
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.2);
+
+            text-align: center;
+
+            transition:
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .long-round-search::placeholder {
+
+            text-align: center;
+
+            color: #666;
+
+            opacity: 1;
+        }
+
+
+        .long-round-search:focus {
+
+            border-color: #008c45;
+
+            box-shadow:
+                0 4px 20px
+                rgba(0, 140, 69, 0.4);
+        }
+
+
+
+        /* =====================================================
+           SEARCH BUTTONS
+        ====================================================== */
+
+        .search-buttons {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            flex-shrink: 0;
+        }
+
+
+        .search-btn,
+        .clear-btn {
+
+            height: 44px;
+
+            padding: 0 13px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background: #008c45;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 5px;
+
+            white-space: nowrap;
+
+            transition:
+                all 0.25s ease;
+        }
+
+
+        .search-btn:hover,
+        .clear-btn:hover {
+
+            background: #006b35;
+
+            transform: translateY(-2px);
+        }
+
+
+
+        /* =====================================================
+           SEARCH MESSAGE
+        ====================================================== */
+
+        .search-message {
+
+            position: fixed;
+
+            top: 50%;
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%)
+                scale(0.9);
+
+            width: min(90%, 600px);
+
+            padding: 16px 24px;
+
+            background:
+                rgba(0, 140, 69, 0.97);
+
+            color: white;
+
+            border: 2px solid #ffd700;
+
+            border-radius: 30px;
+
+            text-align: center;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            line-height: 1.5;
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.45);
+
+            z-index: 999999;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+
+            transition:
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                visibility 0.3s ease;
+        }
+
+
+        .search-message.show {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            transform:
+                translate(-50%, -50%)
+                scale(1);
+        }
+
+
+
+        /* =====================================================
+           MOVING BANNER
+        ====================================================== */
+
+        .marquee-container {
+
+            width: 90%;
+
+            max-width: 2000px;
+
+            margin: 2px auto 30px;
+
+            overflow: hidden;
+
+            background: #000;
+
+            color: #fff;
+
+            padding: 4px 0;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+
+        .marquee-track {
+
+            display: flex;
+
+            width: max-content;
+
+            animation:
+                scroll-left 20s linear infinite;
+        }
+
+
+        .marquee-track span {
+
+            white-space: nowrap;
+
+            padding-right: 80px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+        }
+
+
+        @keyframes scroll-left {
+
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+
+        .marquee-container:hover
+        .marquee-track {
+
+            animation-play-state: paused;
+        }
+
+
+
+        /* =====================================================
+           SPLASH SCREEN
+        ====================================================== */
+
+        #splash-screen {
+
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+
+            height: 100vh;
+            height: 100dvh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #003b1f,
+                    #008c45,
+                    #006b35
+                );
+
+            z-index: 99999;
+
+            opacity: 1;
+
+            visibility: visible;
+
+            transition:
+                opacity 0.9s ease,
+                visibility 0.9s ease;
+
+            overflow: hidden;
+        }
+
+
+        #splash-screen.hide {
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+        }
+
+
+        .splash-wrapper {
+
+            width: min(1150px, 92%);
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 25px;
+
+            padding: 25px;
+        }
+
+
+        .splash-tech-logo {
+
+            position: absolute;
+
+            top: 15px;
+            left: 15px;
+
+            display: flex;
+
+            justify-content: flex-start;
+
+            align-items: flex-start;
+
+            z-index: 10;
+
+            animation:
+                techLogoIn 1.2s ease forwards;
+        }
+
+
+        .splash-tech-logo img {
+
+            width:
+                clamp(120px, 16vw, 220px);
+
+            height: auto;
+
+            object-fit: contain;
+
+            display: block;
+
+            mix-blend-mode: screen;
+
+            filter:
+                drop-shadow(
+                    0 6px 12px
+                    rgba(0, 0, 0, 0.3)
+                );
+        }
+
+
+        .splash-main {
+
+            width: 100%;
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap:
+                clamp(24px, 5vw, 70px);
+        }
+
+
+        .splash-content {
+
+            flex:
+                1 1 320px;
+
+            min-width: 280px;
+
+            text-align: left;
+
+            color: white;
+
+            padding: 20px;
+
+            animation:
+                splashContentIn
+                1.2s ease forwards;
+        }
+
+
+        .splash-logo {
+
+            font-size:
+                clamp(45px, 7vw, 85px);
+
+            font-weight: 800;
+
+            letter-spacing: -2px;
+
+            line-height: 1;
+
+            text-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.3);
+
+            animation:
+                logoZoom 1.2s ease forwards;
+        }
+
+
+        .splash-logo span {
+
+            color: #ffd700;
+        }
+
+
+        .splash-tagline {
+
+            margin-top: 18px;
+
+            font-size:
+                clamp(14px, 2vw, 20px);
+
+            color:
+                rgba(255, 255, 255, 0.9);
+
+            letter-spacing: 1px;
+
+            line-height: 1.5;
+
+            max-width: 550px;
+
+            animation:
+                taglineFade 1.5s ease forwards;
+        }
+
+
+        .splash-tagline h5 {
+
+            font-size: inherit;
+
+            font-weight: 500;
+        }
+
+
+        .splash-loader {
+
+            width: 100%;
+
+            max-width: 800px;
+
+            height: 4px;
+
+            margin-top: 20px;
+
+            background:
+                rgba(255, 255, 255, 0.25);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .splash-loader span {
+
+            display: block;
+
+            width: 0;
+
+            height: 100%;
+
+            background: #ffd700;
+
+            border-radius: 20px;
+
+            animation:
+                splashLoading
+                2.2s ease-in-out forwards;
+        }
+
+
+        .splash-photo {
+
+            flex:
+                0 1 340px;
+
+            max-width: 340px;
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            animation:
+                photoSlideIn
+                1.3s ease forwards;
+        }
+
+
+        .splash-photo img {
+
+            width: 100%;
+
+            max-width: 340px;
+
+            height: auto;
+
+            aspect-ratio: 5 / 8;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            border-radius: 25px;
+
+            border:
+                3px solid
+                rgba(255, 215, 0, 0.8);
+
+            box-shadow:
+                0 20px 60px
+                rgba(0, 0, 0, 0.45),
+                0 0 30px
+                rgba(255, 215, 0, 0.15);
+
+            display: block;
+        }
+
+
+        @keyframes techLogoIn {
+
+            0% {
+                opacity: 0;
+                transform:
+                    translateY(-30px)
+                    scale(0.85);
+            }
+
+            100% {
+                opacity: 1;
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        @keyframes splashContentIn {
+
+            0% {
+                opacity: 0;
+                transform:
+                    translateY(25px);
+            }
+
+            100% {
+                opacity: 1;
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        @keyframes logoZoom {
+
+            0% {
+                opacity: 0;
+                transform:
+                    scale(0.7);
+            }
+
+            100% {
+                opacity: 1;
+                transform:
+                    scale(1);
+            }
+        }
+
+
+        @keyframes taglineFade {
+
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+
+        @keyframes splashLoading {
+
+            0% {
+                width: 0;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+
+        @keyframes photoSlideIn {
+
+            0% {
+                opacity: 0;
+                transform:
+                    translateX(70px)
+                    scale(0.92);
+            }
+
+            100% {
+                opacity: 1;
+                transform:
+                    translateX(0)
+                    scale(1);
+            }
+        }
+
+
+
+        /* =====================================================
+           MAIN SECTION
+        ====================================================== */
+
+        main {
+
+            width: 100%;
+
+            padding:
+                10px 20px 40px;
+
+            flex: 1;
+        }
+
+
+        .hero-section {
+
+            width: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding:
+                10px 20px 30px;
+        }
+
+
+        .hero-content {
+
+            max-width: 800px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .hero-content h1 {
+
+            font-size:
+                clamp(45px, 8vw, 90px);
+
+            margin-bottom: 5px;
+
+            font-weight: 800;
+
+            text-shadow:
+                0 4px 12px
+                rgba(0, 0, 0, 0.4);
+        }
+
+
+        .hero-content p {
+
+            font-size:
+                clamp(18px, 3vw, 28px);
+
+            margin-bottom: 35px;
+
+            line-height: 1.5;
+
+            text-shadow:
+                0 2px 8px
+                rgba(0, 0, 0, 0.4);
+        }
+
+
+        .btn-started {
+
+            display: inline-block;
+
+            padding:
+                15px 35px;
+
+            background: #008c45;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 6px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.3);
+        }
+
+
+        .btn-started:hover {
+
+            background: #006b35;
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 6px 20px
+                rgba(0, 0, 0, 0.4);
+        }
+
+
+
+        /* =====================================================
+           CARDS
+        ====================================================== */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1200px;
+
+            margin:
+                20px auto 40px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(240px, 1fr)
+                );
+
+            grid-gap: 25px;
+            gap: 25px;
+        }
+
+
+        .card {
+
+            background: #fff;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 20px
+                rgba(0, 0, 0, 0.3);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+            cursor: pointer;
+        }
+
+
+        .card:hover {
+
+            transform:
+                translateY(-8px);
+
+            box-shadow:
+                0 12px 25px
+                rgba(0, 0, 0, 0.4);
+        }
+
+
+        .card img {
+
+            width: 100%;
+
+            height: 180px;
+
+            object-fit: cover;
+        }
+
+
+        .card-content {
+
+            padding: 18px;
+        }
+
+
+        .card-content h3 {
+
+            margin-bottom: 10px;
+
+            color: #333;
+
+            transition:
+                color 0.3s ease;
+        }
+
+
+        .card-content p {
+
+            color: #666;
+
+            line-height: 1.6;
+
+            font-size: 15px;
+
+            transition:
+                color 0.3s ease;
+        }
+
+
+        .card:hover
+        .card-content h3,
+
+        .card:hover
+        .card-content p {
+
+            color: #0066cc;
+
+            text-decoration:
+                underline;
+        }
+
+
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            padding: 12px 20px;
+            margin-top: auto;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            line-height: 1.3;
+            margin: 0 0 4px;
+        }
+
+        .footer-logo {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 4px;
+            z-index: 100;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .footer-logo img {
+            display: block;
+            width: 180px;
+            max-width: 80vw;
+            height: auto;
+            object-fit: contain;
+            visibility: visible;
+            opacity: 1;
+            mix-blend-mode: screen;
+        }
+
+        .footer-logo .fm-footer-logo {
+            width: 55px;
+            height: auto;
+            mix-blend-mode: normal;
+        }
+
+        /* =====================================================
+           FOOTER BOTTOM ROW (article left, contacts right)
+        ====================================================== */
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        /* =====================================================
+           ARTICLE (left)
+        ====================================================== */
+
+        .article {
+            flex: 0 1 600px;
+            padding: 6px 10px 6px 14px;
+            text-align: left;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.3;
+            color: inherit;
+            background: transparent;
+            border-left: 4px solid #0a7d3b;
+        }
+
+        .article h1 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            color: #0a7d3b;
+            text-align: left;
+        }
+
+        .article ul {
+            margin: 0 0 8px;
+            padding: 0;
+            list-style: none;
+            text-align: left;
+        }
+
+        .article li {
+            padding: 3px 0 3px 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .article li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0a7d3b;
+            font-size: 11px;
+        }
+
+        .article li:last-child {
+            border-bottom: none;
+        }
+
+        .footer-copy {
+            margin: 0;
+            padding-top: 6px;
+            border-top: 2px solid #0a7d3b;
+            font-size: 13px;
+            color: inherit;
+            opacity: 0.7;
+            text-align: left;
+        }
+
+        /* =====================================================
+           CONTACTS (right)
+        ====================================================== */
+
+        .footer-contact {
+            flex: 0 0 auto;
+            text-align: right;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+
+        .footer-contact a {
+            display: block;
+            padding: 3px 0;
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-contact a i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+
+
+        /* =====================================================
+           CHAT US HERE BUTTON — FOOTER
+        ====================================================== */
+
+        .footer-chat {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .footer-chat h3 {
+            color: #ffd700;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .chat-us-here {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 11px 22px;
+
+            background: linear-gradient(135deg, #008c45, #006b35);
+            color: #fff;
+
+            border: 2px solid #ffd700;
+            border-radius: 30px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+
+            transition: all 0.3s ease;
+            animation: chatButtonPulse 2s infinite;
+        }
+
+        .chat-us-here i {
+            font-size: 18px;
+        }
+
+        .chat-us-here:hover {
+            background: #ffd700;
+            color: #003b1f;
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 7px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        @keyframes chatButtonPulse {
+            0%, 100% {
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+
+        .footer-contact .fa-whatsapp {
+            color: #25d366;
+        }
+
+        .footer-contact .fa-phone,
+        .footer-contact .fa-envelope {
+            color: #0a7d3b;
+        }
+
+        /* =====================================================
+           HOVER: yellow + underline
+        ====================================================== */
+
+        .footer-tagline,
+        .article h1,
+        .article li,
+        .footer-copy {
+            transition: color 0.2s ease;
+        }
+
+        .footer-tagline:hover,
+        .article h1:hover,
+        .article li:hover,
+        .footer-copy:hover,
+        .footer-contact a:hover {
+            color: #ffeb3b;
+            text-decoration: underline;
+            opacity: 1;
+            cursor: pointer;
+        }
+
+        /* =====================================================
+           MOBILE: stack article above contacts
+        ====================================================== */
+
+        @media (max-width: 700px) {
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+
+            .article {
+                flex: 0 0 auto;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .footer-contact {
+                text-align: left;
+            }
+
+            .footer-chat {
+                align-items: flex-start;
+            }
+
+            .chat-us-here {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+        }
+
+
+        /* =====================================================
+           HOMEPAGE MODAL
+        ====================================================== */
+
+        #homepage-modal {
+
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+
+            height: 100vh;
+
+            height: 100dvh;
+
+            background:
+                rgba(0, 0, 0, 0.7);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 9999;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity 0.4s ease,
+                visibility 0.4s ease;
+
+            padding: 20px;
+        }
+
+
+        #homepage-modal.show {
+
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+
+        .modal-content {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #003b1f,
+                    #006b35
+                );
+
+            border:
+                2px solid #ffd700;
+
+            padding:
+                35px 30px;
+
+            border-radius: 20px;
+
+            width:
+                min(500px, 90%);
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.5),
+                0 0 20px
+                rgba(255, 215, 0, 0.3);
+
+            position: relative;
+
+            animation:
+                modalPopIn
+                0.5s ease forwards;
+        }
+
+
+        .popup-logo {
+
+            display: block;
+
+            width: 58px;
+
+            height: auto;
+
+            margin: 0 auto 12px;
+
+            object-fit: contain;
+        }
+
+
+        @keyframes modalPopIn {
+
+            0% {
+                transform:
+                    scale(0.8);
+
+                opacity: 0;
+            }
+
+            100% {
+                transform:
+                    scale(1);
+
+                opacity: 1;
+            }
+        }
+
+
+        .modal-content h3 {
+
+            color: #ffd700;
+
+            font-size: 24px;
+
+            margin-bottom: 15px;
+
+            font-weight: 800;
+        }
+
+
+        .modal-content p {
+
+            color: #fff;
+
+            font-size: 17px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+
+        .modal-close-btn {
+
+            background: #ffd700;
+
+            color: #003b1f;
+
+            border: none;
+
+            padding:
+                12px 30px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            transition:
+                background 0.3s,
+                transform 0.2s;
+        }
+
+
+        .modal-close-btn:hover {
+
+            background: #ffea75;
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .modal-x {
+
+            position: absolute;
+
+            top: 12px;
+            right: 15px;
+
+            background: transparent;
+
+            border: none;
+
+            color: #fff;
+
+            font-size: 24px;
+
+            cursor: pointer;
+        }
+
+
+        .modal-x:hover {
+
+            color: #ffd700;
+        }
+
+
+
+        /* =====================================================
+           AD POPUP
+        ====================================================== */
+
+        #adPopup {
+
+            display: none;
+
+            position: fixed !important;
+
+            inset: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background:
+                rgba(0, 0, 0, 0.6);
+
+            z-index: 999999 !important;
+
+            justify-content: center;
+
+            align-items: center;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transform:
+                scale(0.95);
+
+            transition:
+                opacity 0.4s ease,
+                visibility 0.4s ease,
+                transform 0.4s ease;
+        }
+
+
+        #adPopup.ad-show {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            transform:
+                scale(1);
+        }
+
+
+        #adPopup.ad-hide {
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transform:
+                scale(0.95);
+        }
+
+
+        .ad-box {
+
+            background: #fff;
+
+            padding: 20px;
+
+            border-radius: 15px;
+
+            width:
+                min(400px, 90%);
+
+            text-align: center;
+
+            position: relative;
+
+            z-index: 1000000 !important;
+
+            color: #333;
+
+            box-shadow:
+                0 15px 50px
+                rgba(0, 0, 0, 0.5);
+        }
+
+
+        .ad-box h3 {
+
+            color: #008c45;
+
+            margin-bottom: 10px;
+        }
+
+
+        .ad-box p {
+
+            line-height: 1.6;
+
+            margin-bottom: 15px;
+        }
+
+
+        .ad-close {
+
+            position: absolute;
+
+            top: 8px;
+            right: 12px;
+
+            width: 32px;
+            height: 32px;
+
+            border: none;
+
+            background: #eee;
+
+            border-radius: 50%;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            z-index: 10;
+        }
+
+
+        .ad-close:hover {
+
+            background: #c00000;
+
+            color: #fff;
+        }
+
+
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+
+                width: 94%;
+
+                margin-top: 12px;
+
+                padding:
+                    10px 12px;
+
+                flex-direction: row;
+
+                gap: 10px;
+            }
+
+
+            .menu-toggle {
+
+                width: 42px;
+
+                height: 42px;
+
+                flex: 0 0 42px;
+
+                font-size: 24px;
+            }
+
+
+            .logo {
+
+                font-size: 22px;
+
+                margin-right: auto;
+            }
+
+
+            .main-nav {
+
+                display: none;
+            }
+
+
+            .sidebar {
+
+                width: 290px;
+            }
+
+
+            .search-area {
+
+                width: 94%;
+
+                gap: 5px;
+            }
+
+
+            .long-round-search {
+
+                width: 65%;
+
+                padding:
+                    13px 15px;
+
+                font-size: 14px;
+            }
+
+
+            .search-btn,
+            .clear-btn {
+
+                height: 42px;
+
+                padding:
+                    0 9px;
+
+                font-size: 12px;
+            }
+
+
+            .button-text {
+
+                display: none;
+            }
+
+
+            .search-message {
+
+                top: 50%;
+
+                left: 50%;
+
+                width: 88%;
+
+                padding:
+                    14px 18px;
+
+                font-size: 14px;
+
+                border-radius: 25px;
+            }
+
+
+            .splash-wrapper {
+
+                width: 95%;
+
+                gap: 12px;
+
+                padding: 15px;
+
+                text-align: center;
+
+                overflow-y: auto;
+
+                max-height:
+                    100vh;
+
+                max-height:
+                    100dvh;
+            }
+
+
+            .splash-tech-logo {
+
+                top: 15px;
+                left: 15px;
+            }
+
+
+            .splash-tech-logo img {
+
+                width: 150px;
+
+                max-height: 80px;
+            }
+
+
+            .splash-main {
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                width: 100%;
+            }
+
+
+            .splash-content {
+
+                flex: none;
+
+                width: 100%;
+
+                padding: 5px;
+
+                text-align: center;
+            }
+
+
+            .splash-logo {
+
+                font-size: 45px;
+            }
+
+
+            .splash-tagline {
+
+                font-size: 14px;
+
+                line-height: 1.5;
+
+                margin-top: 12px;
+            }
+
+
+            .splash-loader {
+
+                margin:
+                    20px auto 0;
+
+                width: 160px;
+            }
+
+
+            .splash-photo {
+
+                flex: none;
+
+                width: 100%;
+
+                animation:
+                    photoSlideInMobile
+                    1.3s ease forwards;
+            }
+
+
+            .splash-photo img {
+
+                width: 180px;
+
+                height: 235px;
+
+                border-radius: 18px;
+            }
+
+
+            .container {
+
+                width: 94%;
+
+                grid-template-columns:
+                    repeat(
+                        auto-fit,
+                        minmax(200px, 1fr)
+                    );
+
+                grid-gap: 18px;
+                gap: 18px;
+            }
+
+        }
+
+
+        @keyframes photoSlideInMobile {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                    translateY(40px)
+                    scale(0.92);
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+
+        /* =====================================================
+           SMALL PHONES
+        ====================================================== */
+
+        @media (max-width: 400px) {
+
+            .navbar {
+
+                width: 95%;
+
+                padding:
+                    9px 10px;
+            }
+
+
+            .menu-toggle {
+
+                width: 40px;
+
+                height: 40px;
+
+                flex-basis: 40px;
+
+                font-size: 23px;
+            }
+
+
+            .logo {
+
+                font-size: 19px;
+            }
+
+
+            .sidebar {
+
+                width: 275px;
+            }
+
+
+            .long-round-search {
+
+                width: 62%;
+
+                font-size: 13px;
+            }
+
+
+            .search-btn,
+            .clear-btn {
+
+                width: 38px;
+
+                padding: 0;
+            }
+
+
+            .search-message {
+
+                width: 90%;
+
+                padding:
+                    12px 15px;
+
+                font-size: 13px;
+            }
+
+
+            .splash-tech-logo {
+
+                top: 10px;
+                left: 10px;
+            }
+
+
+            .splash-tech-logo img {
+
+                width: 120px;
+
+                max-height: 65px;
+            }
+
+
+            .splash-logo {
+
+                font-size: 36px;
+            }
+
+
+            .splash-photo img {
+
+                width: 145px;
+
+                height: 190px;
+            }
+
+
+            .splash-tagline {
+
+                font-size: 12px;
+            }
+
+
+            .splash-loader {
+
+                margin-top: 12px;
+
+                width: 130px;
+            }
+
+        }
+
+
+        /* =====================================================
+           CHAT BUTTON
+        ===================================================== */
+
+        .chat-button {
+
+            position: fixed;
+
+            right: 20px;
+            bottom: 20px;
+
+            width: 58px;
+            height: 58px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #008c45;
+
+            color: white;
+
+            font-size: 26px;
+
+            cursor: pointer;
+
+            z-index: 999998;
+
+            box-shadow:
+                0 5px 18px rgba(0, 0, 0, 0.35);
+
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease;
+        }
+
+
+        .chat-button:hover {
+
+            transform: scale(1.08);
+
+            background: #006b35;
+        }
+
+
+        /* =====================================================
+           CHAT WINDOW
+        ===================================================== */
+
+        .chat-box {
+
+            position: fixed;
+
+            right: 20px;
+            bottom: 90px;
+
+            width: 330px;
+            height: 450px;
+
+            max-width: calc(100vw - 30px);
+            max-height: calc(100vh - 110px);
+
+            background: white;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.35);
+
+            z-index: 999999;
+
+            display: none;
+
+            flex-direction: column;
+        }
+
+
+        /* =====================================================
+           CHAT HEADER
+        ===================================================== */
+
+        .chat-header {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #003b1f,
+                    #008c45
+                );
+
+            color: white;
+
+            padding: 14px 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .chat-header-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            min-width: 0;
+        }
+
+
+        /* =====================================================
+           CHAT AVATAR / IMAGE
+        ===================================================== */
+
+        .chat-avatar {
+
+            width: 40px;
+            height: 40px;
+
+            min-width: 40px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            background: #ffd700;
+
+            border: 2px solid #ffd700;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .chat-avatar img {
+
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            border-radius: 50%;
+        }
+
+
+        /* =====================================================
+           CHAT TITLE
+        ===================================================== */
+
+        .chat-title {
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            line-height: 1.3;
+        }
+
+
+        .chat-status {
+
+            font-size: 11px;
+
+            opacity: 0.85;
+
+            margin-top: 3px;
+        }
+
+
+        .chat-close {
+
+            background: none;
+
+            border: none;
+
+            color: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            line-height: 1;
+
+            padding: 2px 4px;
+
+            flex-shrink: 0;
+        }
+
+
+        /* =====================================================
+           CHAT MESSAGES
+        ===================================================== */
+
+        .chat-messages {
+
+            flex: 1;
+
+            padding: 14px;
+
+            overflow-y: auto;
+
+            background: #f5f5f5;
+        }
+
+
+        /* BOT MESSAGE */
+
+        .bot-message {
+
+            background: white;
+
+            color: #222;
+
+            padding: 10px 12px;
+
+            border-radius:
+                14px 14px 14px 4px;
+
+            margin-bottom: 10px;
+
+            width: fit-content;
+
+            max-width: 82%;
+
+            font-size: 13px;
+            font-weight: 400;          /* unbold it */
+            line-height: 1.45;
+
+            box-shadow:
+                0 2px 5px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* USER MESSAGE */
+
+        .user-message {
+
+            background: #008c45;
+
+            color: white;
+
+            padding: 10px 12px;
+
+            border-radius:
+                14px 14px 4px 14px;
+            font-weight: 400;          /* unbold it */
+            margin:
+                0 0 10px auto;
+
+            width: fit-content;
+
+            max-width: 82%;
+
+            font-size: 13px;
+
+            line-height: 1.45;
+        }
+
+
+        /* =====================================================
+           QUICK REPLIES
+        ===================================================== */
+
+        .quick-replies {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+            padding: 8px 10px;
+
+            background: white;
+
+            border-top: 1px solid #eee;
+        }
+
+
+        .quick-replies button {
+
+            border:
+                1px solid #008c45;
+
+            background: white;
+
+            color: #008c45;
+
+            border-radius: 20px;
+
+            padding: 6px 10px;
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
+        }
+
+
+        .quick-replies button:hover {
+
+            background: #008c45;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           INPUT AREA
+        ===================================================== */
+
+        .chat-input-area {
+
+            display: flex;
+
+            border-top:
+                1px solid #ddd;
+
+            background: white;
+        }
+
+
+        .chat-input {
+
+            flex: 1;
+
+            min-width: 0;
+
+            border: none;
+
+            outline: none;
+
+            padding: 12px;
+
+            font-size: 13px;
+        }
+
+
+        .chat-send {
+
+            width: 50px;
+
+            border: none;
+
+            background: #008c45;
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s ease;
+        }
+
+
+        .chat-send:hover {
+
+            background: #006b35;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .chat-button {
+
+                width: 52px;
+                height: 52px;
+
+                right: 12px;
+                bottom: 12px;
+
+                font-size: 23px;
+            }
+
+
+            .chat-box {
+
+                right: 10px;
+                bottom: 75px;
+
+                width:
+                    calc(100vw - 20px);
+
+                height: 430px;
+
+                max-height:
+                    calc(100vh - 90px);
+
+                border-radius: 16px;
+            }
+
+
+            .chat-avatar {
+
+                width: 38px;
+                height: 38px;
+
+                min-width: 38px;
+            }
+
+
+            .chat-title {
+
+                font-size: 13px;
+            }
+
+        }
+
+
+        /* =====================================================
+           VERY SMALL SCREENS
+        ===================================================== */
+
+        @media (max-width: 360px) {
+
+            .chat-box {
+
+                height: 400px;
+            }
+
+
+            .chat-header {
+
+                padding: 11px;
+            }
+
+
+            .chat-messages {
+
+                padding: 10px;
+            }
+
+
+            .chat-avatar {
+
+                width: 36px;
+                height: 36px;
+
+                min-width: 36px;
+            }
+
+
+            .chat-title {
+
+                font-size: 12px;
+            }
+
+
+            .chat-status {
+
+                font-size: 10px;
+            }
+
+        }
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ===================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .chat-us-here {
+                animation: none;
+                transition: none;
+            }
+
+        }
+
+
+        /* Card spacing for older phone browsers without CSS Grid */
+        @supports not (display: grid) {
+
+            .card {
+                margin-bottom: 18px;
+            }
+
+        }
+
+
+        /* Phones: longer Search and Clear buttons, with space between them.
+   Margins are used because older phone browsers ignore "gap" here. */
+        @media (max-width: 600px) {
+
+            .search-area {
+                width: 100%;
+                gap: 0;
+            }
+
+            .long-round-search {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .search-buttons {
+                gap: 0;
+                margin-left: 8px;
+            }
+
+            .search-btn,
+            .clear-btn {
+                width: 58px;
+                padding: 0;
+            }
+
+            .clear-btn {
+                margin-left: 12px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SPLASH AUDIO -->
+    <audio id="splash-audio" preload="auto">
+        <source src="Audio/ai_mee_universe-welcome-to-the-future-ai_mee_universe-140337.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- HOMEPAGE MODAL AUDIO -->
+    <audio id="modal-audio" preload="auto">
+        <source src="Audio/mrwashingt0n-high-end-tech-logo-2-531054.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- =====================================================
+                        SPLASH SCREEN
+    ====================================================== -->
+
+    <div id="splash-screen">
+
+
+        <!-- PS1 TECHNOLOGIES LOGO -->
+
+        <div class="splash-tech-logo">
+
+            <img
+                src="images/ps1techLogonn.png"
+                alt="ps1Technologies"
+            >
+
+        </div>
+
+
+        <div class="splash-wrapper">
+
+
+            <div class="splash-main">
+
+
+                <!-- SPLASH CONTENT -->
+
+                <div class="splash-content">
+
+                    <div class="splash-logo">
+
+                        FindMe<span>Gh</span>.com
+
+                    </div>
+
+
+                    <div class="splash-tagline">
+
+                        <h5>
+                            Connecting People, Places &
+                            Opportunities Across Ghana
+                        </h5>
+
+                        <br>
+
+                        <small>
+                            Powered By ps1Technologies
+                        </small>
+
+                    </div>
+
+
+                    <div class="splash-loader">
+
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SPLASH PHOTO -->
+
+                <div class="splash-photo">
+
+                    <img
+                        src="images/full transparentD.PNG"
+                        alt="FindMeGh"
+                    >
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+                        SPLASH AUDIO
+    ====================================================== -->
+
+    <audio
+        id="splash-audio"
+        preload="auto"
+    >
+
+        <source
+            src="Audio/Flavour-Big-Baller-(CeeNaija.com).mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <!-- =====================================================
+         HEADER / NAVIGATION
+    ====================================================== -->
+
+    <header>
+
+        <div class="navbar">
+
+
+            <!-- HAMBURGER -->
+
+            <button
+                id="menuToggle"
+                class="menu-toggle"
+                type="button"
+                aria-label="Open sidebar"
+                aria-expanded="false"
+                title="Find product or services"
+            >
+                ☰
+            </button>
+
+
+            <!-- LOGO -->
+
+            <div class="logo">
+
+                FindMeGh | <span>Market</span><img src="images/fm short.png" alt="FindMeGh">
+
+            </div>
+
+
+            <!-- DESKTOP NAV -->
+
+            <nav class="main-nav">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="#services">
+                    Services
+                </a>
+
+                <!--<a href="#about">-->
+				<a href="about.html">
+                    About Us
+                </a>
+
+                <a href="findme_contactform.html">
+                    Contact Us
+                </a>
+
+            </nav>
+
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+                            SIDEBAR
+    ====================================================== -->
+
+    <aside
+        id="sidebar"
+        class="sidebar"
+        aria-hidden="true"
+    >
+
+
+        <div class="sidebar-header">
+
+
+            <div class="sidebar-logo">
+
+                FindMe|<span>Market</span>
+
+            </div>
+
+
+            <button
+                id="closeSidebar"
+                class="close-sidebar"
+                type="button"
+                aria-label="Close sidebar"
+            >
+                ×
+            </button>
+
+
+        </div>
+
+
+
+        <nav class="sidebar-menu">
+
+
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🏠
+                </span>
+
+                <span>
+                    Home
+                </span>
+            </a>
+
+
+            <a href="#services">
+
+                <span class="sidebar-icon">
+                    ⚙️
+                </span>
+
+                <span>
+                    Services
+                </span>
+            </a>
+
+
+            <a href="about.html">
+
+                <span class="sidebar-icon">
+                    ℹ️
+                </span>
+
+                <span>
+                    About Us
+                </span>
+            </a>
+
+
+            <a href="findme_contactform.html">
+
+                <span class="sidebar-icon">
+                    📞
+                </span>
+
+                <span>
+                    Contact Us
+                </span>
+            </a>
+
+<hr>
+              <a href="schools_and_campuses.html">
+
+                <span class="sidebar-icon">
+                    🎓
+                </span>
+
+                <span>
+                 Schools & Campuses, And Students' Propectus
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🏦
+                </span>
+
+                <span>
+                 Banks & Financial Institutions(Loans, Ivestments, Services)
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🍽️
+                </span>
+
+                <span>
+                Food Joints, Restaurants & Bar
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🏨
+                </span>
+
+                <span>
+                 Hotels & Hostels
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    💇
+                </span>
+
+                <span>
+                 Salon, Beauty Palor & Barber Shops
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    📄
+                </span>
+
+                <span>
+                 Registry(Birth cert, Passport, Driver License)
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    👗
+                </span>
+
+                <span>
+                 Fashion & Boutique
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🛍️
+                </span>
+
+                <span>
+                 Shopping Mall And Supermarket
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🌱
+                </span>
+
+                <span>
+                 Agro Chemicals Stores
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    💊
+                </span>
+
+                <span>
+                 Pharmacy Shops
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🏥
+                </span>
+
+                <span>
+                 Hospitals, Herbal Clinics & Medicine
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🚗
+                </span>
+
+                <span>
+               Buy & Sell(Cars, Keke, Motor & Other Machinery)
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🏘️
+                </span>
+
+                <span>
+                 Buy & Sell Land and Buildings
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🏢
+                </span>
+
+                <span>
+                Appartments & Rents
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    💼
+                </span>
+
+                <span>
+       Jobs, vacancies & Personnel
+                </span>
+            </a>
+
+
+<hr>
+        <a href="sdass_remedial_sch.html">
+
+    <span class="sidebar-icon">
+        📚
+    </span>
+
+    <span>
+        Remedials, WAEC and Nov/Dec Registration
+    </span>
+
+</a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🌽
+                </span>
+
+                <span>
+         Farm Produce(Crops, Eggs & Others)
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🖨️
+                </span>
+
+                <span>
+       Printing & General Printing(Stationary)
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🔌
+                </span>
+
+                <span>
+         Home Appliances & Gadgets
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    📱
+                </span>
+
+                <span>
+        Mobile Phones, Laptops & Tablets
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🧱
+                </span>
+
+                <span>
+    Building Materials & Hardware
+                </span>
+            </a>
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🔨
+                </span>
+
+                <span>
+         Woods & Metals Work
+                </span>
+            </a>
+
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🎶
+                </span>
+
+                <span>
+        Rentals-Sound Systems and Canopy and Chairs
+                </span>
+            </a>
+
+
+<hr>
+            <a href="#">
+
+                <span class="sidebar-icon">
+                    🚒🏣
+                </span>
+
+                <span>
+        Building Contractors/Machinery-Excavators
+                </span>
+            </a>		
+<hr>
+       
+           <a href="#">
+
+                <span class="sidebar-icon">
+                    🔌
+                </span>
+
+                <span>
+        Aircondition Specialists
+                </span>
+            </a>		
+
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                    ♟
+                </span>
+
+                <span>
+        Art And Designs And 3D Signs
+                </span>
+            </a>	
+			
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                    🥮
+                </span>
+
+                <span>
+       Bakeries, And Flour Work
+                </span>
+            </a>	
+			
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   🚧 
+                </span>
+
+                <span>
+      Borehole Drilling Company
+                </span>
+            </a>		
+
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   💎
+                </span>
+
+                <span>
+       Buy And Sell Gold And Minerals
+                </span>
+            </a>		
+
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   ⛽
+                </span>
+
+                <span>
+       Fuel Station(Petrol-Diesel-Gas-Kerosene)
+                </span>
+            </a>		
+
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   🔨
+                </span>
+
+                <span>
+       Furniture Works and Carpentry Workshop
+                </span>
+            </a>	
+
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   ⚙
+                </span>
+
+                <span>
+       Geneneral Repairs And Repairers
+                </span>
+            </a>
+
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   💦
+                </span>
+
+                <span>
+       Home Interior Deco And Luxury
+                </span>
+            </a>
+		
+<hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   🛠
+                </span>
+
+                <span>
+    Mechanic Shop And Car Spray & Vulcaniser 
+                </span>
+            </a>
+ 
+ <hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   🔹
+                </span>
+
+                <span>
+   Perfumes & Cosmetics Shops
+                </span>
+            </a>  
+   
+ <hr>     
+           <a href="#">
+
+                <span class="sidebar-icon">
+                   🍷
+                </span>
+
+                <span>
+ Soft Drinks & Bottle/Sachet Water Depot
+                </span>
+            </a>    
+   
+<hr> 
+            <a>
+                <span>
+  <h6>Powered by......<b></h6>
+     <h5><b>ps1Technologies</h5>
+                </span>
+            </a>
+ </nav>
+ </aside>
+
+
+
+    <!-- SIDEBAR OVERLAY -->
+
+    <div
+        id="sidebarOverlay"
+        class="sidebar-overlay"
+    ></div>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-area">
+
+
+            <input
+                type="search"
+                id="siteSearch"
+                class="long-round-search"
+                placeholder="Search for an item, service, business, hotel, school or job..."
+                title="search services as you type here"
+                autocomplete="off"
+            >
+
+
+            <div class="search-buttons">
+
+
+                <button
+                    id="searchButton"
+                    class="search-btn"
+                    type="button"
+                >
+
+                    🔍
+
+                    <span class="button-text">
+                        Search
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="clearButton"
+                    class="clear-btn"
+                    type="button"
+                >
+
+                    ✕
+
+                    <span class="button-text">
+                        Clear
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SEARCH MESSAGE -->
+
+        <div
+            id="searchMessage"
+            class="search-message"
+            aria-live="polite"
+        ></div>
+
+
+
+        <!-- =================================================
+             MOVING BANNER
+        ================================================== -->
+
+        <div class="marquee-container">
+
+
+            <div class="marquee-track">
+
+
+                <span>
+                   📢📢 FindMeGH.com — Connecting People,
+                    Places & Opportunities Across Ghana
+                </span>
+
+
+                <span>
+                  📢📢  Find businesses • Services • Jobs •
+                    Hotels • Schools • Products
+                </span>
+
+
+                <span>
+                  📢📢  FindMeGH.com — Connecting People,
+                    Places & Opportunities Across Ghana
+                </span>
+
+
+                <span>
+                  📢📢 Find businesses • Services • Jobs •
+                    Hotels • Schools • Products
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="hero-section">
+
+
+            <div class="hero-content">
+
+
+                <h1>
+                    FindMe | <span style="color:#ffd700;">Market</span>
+                </h1>
+
+
+                <p>
+                    Connecting People, Places &
+                    Opportunities Across Ghana
+                </p>
+
+
+                <a
+                    href="#services"
+                    class="btn-started"
+                >
+                    Get Started
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             SERVICES / SEARCHABLE CARDS
+        ================================================== -->
+
+        <section
+            id="services"
+            class="container"
+        >
+
+
+            <!-- 1. SCHOOLS & CAMPUSES CARD -->
+            <a href="schools_and_campuses.html" class="card-link">
+            <article
+                class="card schools-campuses-card"
+                data-category="schools campuses education"
+                data-type="schools-campuses"
+                data-search="schools campuses education students learning university college students prospectus"
+            >
+
+                <img
+                    src="HomeCards/scholBus.jpg"
+                    alt="Schools & Campuses"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Schools &amp; Campuses & Students' Propectus
+                    </h3>
+
+                    <p>
+                        Explore the best schools, students' propectus, campuses and educational
+                        opportunities across Ghana.
+                    </p>
+
+                </div>
+
+            </article>
+			</a>
+
+
+            <!-- 2. BANKS & FINANCIAL INSTITUTIONS CARD -->
+
+            <article
+                class="card banks-financial-card"
+                data-category="banks financial institutions loans investments services"
+                data-type="banks-financial"
+                data-search="banks financial institutions loans investments services rates credit savings"
+            >
+
+                <img
+                    src="HomeCards/Banks-card.jpg"
+                    alt="Banks & Financial Institutions (Loans, Investments, Services)"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Banks &amp; Financial Institutions (Loans, Investments, Services)
+                    </h3>
+
+                    <p>
+                        Find banks, loan facilities, investments and other
+                        financial services.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 3. FOOD JOINTS, RESTAURANTS & BAR CARD -->
+
+            <article
+                class="card food-restaurants-card"
+                data-category="food joints restaurants bar dining"
+                data-type="food-restaurants"
+                data-search="food joints restaurants bar dining meals drinks eatery fast food"
+            >
+
+                <img
+                    src="HomeCards/RestaurantBar-card.png"
+                    alt="Food Joints, Restaurants & Bar"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Food Joints, Restaurants &amp; Bar
+                    </h3>
+
+                    <p>
+                        Discover local food joints, restaurants and bars
+                        near you.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 4. HOTELS & HOSTELS CARD -->
+
+            <article
+                class="card hotels-hostels-card"
+                data-category="hotels hostels accommodation"
+                data-type="hotels-hostels"
+                data-search="hotels hostels accommodation lodging rooms guest house stay"
+            >
+
+                <img
+                    src="HomeCards/Hotel-card.jpg"
+                    alt="Hotels & Hostels"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Hotels &amp; Hostels
+                    </h3>
+
+                    <p>
+                        Find comfortable hotels, hostels and lodging
+                        around Ghana.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 5. SALON, BEAUTY PARLOUR & BARBER SHOPS CARD -->
+
+            <article
+                class="card salon-beauty-barber-card"
+                data-category="salon beauty parlour barber shops grooming"
+                data-type="salon-beauty-barber"
+                data-search="salon beauty parlour parlor barber shops haircut hair grooming makeup spa"
+            >
+
+                <img
+                    src="HomeCards/Precision Cuts and Salon-card.png"
+                    alt="Salon, Beauty Parlour & Barber Shops"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Salon, Beauty Parlour &amp; Barber Shops
+                    </h3>
+
+                    <p>
+                        Find hair salons, beauty parlours, barbers and
+                        grooming services.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 6. REGISTRY CARD -->
+
+            <article
+                class="card registry-card"
+                data-category="registry birth cert passport driver license"
+                data-type="registry"
+                data-search="registry birth cert certificate passport driver license dvla documents"
+            >
+
+                <img
+                    src="HomeCards/Registery-Passport & Birth Certificate-card.png"
+                    alt="Registry (Birth cert, Passport, Driver License)"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Registry (Birth cert, Passport, Driver License)
+                    </h3>
+
+                    <p>
+                        Access information on birth certificates, passports
+                        and driver license services.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 7. FASHION & BOUTIQUE CARD -->
+
+            <article
+                class="card fashion-boutique-card"
+                data-category="fashion boutique clothing apparel"
+                data-type="fashion-boutique"
+                data-search="fashion boutique clothing clothes shoes bags accessories wear."
+            >
+
+                <img
+                    src="HomeCards/Fashion Boutique-card.jpg"
+                    alt="Fashion & Boutique"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Fashion &amp; Boutique
+                    </h3>
+
+                    <p>
+                        Shop the latest clothing, footwear, accessories and
+                        boutique collections. Find the best Fashion designer across Ghana
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 8. SHOPPING MALL & SUPERMARKETS CARD -->
+
+            <article
+                class="card shopping-mall-card"
+                data-category="shopping mall supermarkets retail"
+                data-type="shopping-mall"
+                data-search="shopping mall supermarkets groceries retail stores plaza"
+            >
+
+                <img
+                    src="HomeCards/Shopping Mall Card.JPG"
+                    alt="Shopping Mall & Supermarkets"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Shopping Mall &amp; Supermarkets
+                    </h3>
+
+                    <p>
+                        Locate shopping malls, supermarkets and everyday
+                        retail stores.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 9. AGRO CHEMICALS STORES CARD -->
+
+            <article
+                class="card agri-chemicals-card"
+                data-category="agri chemicals stores farming"
+                data-type="agri-chemicals"
+                data-search="agro agri chemicals stores fertilizer pesticides seeds farming agriculture"
+            >
+
+                <img
+                    src="HomeCards/AgroC-card.png"
+                    alt="Agri Chemicals Stores"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Agri Chemicals Stores
+                    </h3>
+
+                    <p>
+                        Find agri-chemical inputs, fertilizers, seeds and
+                        farming supplies.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 10. PHARMACY SHOPS CARD -->
+
+            <article
+                class="card pharmacy-shops-card"
+                data-category="pharmacy shops medicine health"
+                data-type="pharmacy-shops"
+                data-search="pharmacy shops chemist drugs prescription medicine health"
+            >
+
+                <img
+                    src="HomeCards/Pharmacy-Card.JPG"
+                    alt="Pharmacy Shops"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Pharmacy Shops
+                    </h3>
+
+                    <p>
+                        Locate licensed pharmacies, over-the-counter drugs
+                        and healthcare products.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 11. HOSPITALS, HERBAL CLINICS & MEDICINE CARD -->
+
+            <article
+                class="card hospitals-herbal-card"
+                data-category="hospitals herbal clinics medicine health"
+                data-type="hospitals-herbal"
+                data-search="hospitals herbal clinics medicine doctors medical treatment health care"
+            >
+
+                <img
+                    src="HomeCards/Modern Hospital-Herbal-card.png"
+                    alt="Hospitals, Herbal Clinics & Medicine"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Hospitals, Herbal Clinics &amp; Medicine
+                    </h3>
+
+                    <p>
+                        Connect with hospitals, clinics, herbal centres and
+                        medical services.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 12. BUY & SELL (CARS, KEKE, MOTOR & OTHER MACHINERY) CARD -->
+
+            <article
+                class="card buy-sell-vehicles-card"
+                data-category="buy sell cars keke motor machinery vehicles"
+                data-type="buy-sell-vehicles"
+                data-search="buy sell cars keke motor motorbike machinery vehicles trucks spare parts"
+            >
+
+                <img
+                    src="HomeCards/BuyAndSell-Cars-Keke-card.JPG"
+                    alt="Buy & Sell (Cars, Keke, Motor & Other Machinery)"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Buy &amp; Sell (Cars, Keke, Motor &amp; Other Machinery)
+                    </h3>
+
+                    <p>
+                        Buy and sell cars, keke, motorbikes and heavy
+                        machinery across Ghana.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 13. BUY & SELL LAND AND BUILDINGS CARD -->
+
+            <article
+                class="card buy-sell-land-card"
+                data-category="buy sell land buildings real estate"
+                data-type="buy-sell-land"
+                data-search="buy sell land buildings plots property houses real estate"
+            >
+
+                <img
+                    src="HomeCards/Land And Buildings-card.jpg"
+                    alt="Buy & Sell Land and Buildings"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Buy &amp; Sell Land and Buildings
+                    </h3>
+
+                    <p>
+                        Browse verified plots of land, houses and commercial
+                        properties for sale.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 14. APARTMENTS & RENTS CARD -->
+
+            <article
+                class="card apartments-rents-card"
+                data-category="apartments rents housing property"
+                data-type="apartments-rents"
+                data-search="apartments rents room single chamber hall house rental lease"
+            >
+
+                <img
+                    src="HomeCards/Apartment and Rent-card.jpg"
+                    alt="Apartments & Rents"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Apartments &amp; Rents
+                    </h3>
+
+                    <p>
+                        Find apartments, rooms and properties available for
+                        rent near you.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 15. JOBS, VACANCIES & PERSONNEL CARD -->
+
+            <article
+                class="card jobs-vacancies-card"
+                data-category="jobs vacancies personnel employment"
+                data-type="jobs-vacancies"
+                data-search="jobs vacancies personnel employment work careers hiring staff"
+            >
+
+                <img
+                    src="HomeCards/JOB-Offer-card.jpg"
+                    alt="Jobs, Vacancies & Personnel"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Jobs, Vacancies &amp; Personnel
+                    </h3>
+
+                    <p>
+                        Discover job opportunities, open vacancies and
+                        skilled personnel. Looking for worker or employees? Home Teacher? 
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 16. REMEDIALS, WAEC AND NOV/DEC REGISTRATION CARD -->
+
+           <a href="sdass_remedial_sch.html" class="card-link">
+
+    <article
+        class="card remedials-waec-card"
+        data-category="remedials waec nov dec registration exams"
+        data-type="remedials-waec"
+        data-search="remedials waec nov dec novdec registration wassce exams classes tuition"
+    >
+
+        <img
+            src="HomeCards/Remedial-card.jpg"
+            alt="Remedials, WAEC and Nov/Dec Registration"
+        >
+
+        <div class="card-content">
+
+            <h3>
+                Remedials, Vacation Classes WAEC Nov/Dec Registration
+            </h3>
+
+            <p>
+                Find remedial schools, Vacation Classes, Home Teacher? WAEC and Nov/Dec
+                registration centres.
+            </p>
+
+        </div>
+
+    </article>
+
+</a>
+
+
+            <!-- 17. FARM PRODUCE CARD -->
+
+            <article
+                class="card farm-produce-card"
+                data-category="farm produce crops eggs agriculture"
+                data-type="farm-produce"
+                data-search="farm produce crops eggs livestock vegetables fruits foodstuffs wholesale"
+            >
+
+                <img
+                    src="HomeCards/FarmProduce-card.jpg"
+                    alt="Farm Produce (Crops, Eggs & Others)"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Farm Produce (Cocoa, Crops, Eggs &amp; Others)
+                    </h3>
+
+                    <p>
+                        Source fresh farm crops, eggs and agricultural
+                        produce directly including livestock.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 18. PRINTING & GENERAL PRINTING (STATIONARY) CARD -->
+
+            <article
+                class="card printing-stationary-card"
+                data-category="printing general printing stationary stationery"
+                data-type="printing-stationary"
+                data-search="printing general printing stationary stationery banners books flyers photocopy"
+            >
+
+                <img
+                    src="HomeCards/PrintingPress-card.jpeg"
+                    alt="Printing & General Printing (Stationary)"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Printing &amp; General Printing (Stationary)
+                    </h3>
+
+                    <p>
+                        Access general printing, branding, banners and
+                        stationery services.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 19. HOME APPLIANCES & GADGETS CARD -->
+
+            <article
+                class="card home-appliances-card"
+                data-category="home appliances gadgets electronics"
+                data-type="home-appliances"
+                data-search="home appliances gadgets tv fridge fan blender electronics kitchen"
+            >
+
+                <img
+                    src="HomeCards/HomeAppliances-card.jpeg"
+                    alt="Home Appliances & Gadgets"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Home Appliances &amp; Gadgets
+                    </h3>
+
+                    <p>
+                        Shop televisions, fridges, all electronics and modern
+                        home gadgets.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 20. MOBILE PHONES, LAPTOPS & TABLETS CARD -->
+
+            <article
+                class="card phones-laptops-card"
+                data-category="mobile phones laptops tablets tech"
+                data-type="phones-laptops"
+                data-search="mobile phones laptops tablets smartphones computers accessories repair"
+            >
+
+                <img
+                    src="HomeCards/MobilePhones-Laptops-card.PNG"
+                    alt="Mobile Phones, Laptops & Tablets"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Mobile Phones, Laptops &amp; Tablets
+                    </h3>
+
+                    <p>
+                        Find smartphones, laptops, tablets, accessories and
+                        servicing & repair shops.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 21. BUILDING MATERIALS & HARDWARE CARD -->
+
+            <article
+                class="card building-materials-card"
+                data-category="building materials hardware construction"
+                data-type="building-materials"
+                data-search="building materials hardware cement blocks iron rods paint plumbing tiles"
+            >
+
+                <img
+                    src="HomeCards/BuildingMaterials-card.jpeg"
+                    alt="Building Materials & Hardware"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Building Materials &amp; Hardware
+                    </h3>
+
+                    <p>
+                        Get cement, iron rods, plumbing, paint and all
+                        hardware supplies from here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 22. WOODS & METAL WORK CARD -->
+
+            <article
+                class="card woods-metal-work-card"
+                data-category="woods metal work carpentry welding"
+                data-type="woods-metal-work"
+                data-search="woods metal work carpentry furniture welding fabrication timber gates"
+            >
+
+                <img
+                    src="HomeCards/WoodAndMetal-card.jpeg"
+                    alt="Woods & Metal Work"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Woods &amp; Metal Work
+                    </h3>
+
+                    <p>
+                        Connect with carpenters, timber suppliers, welders
+                        and metal fabricators.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 23. RENTALS - SOUND SYSTEMS AND CANOPY AND CHAIRS CARD -->
+
+            <article
+                class="card rentals-events-card"
+                data-category="rentals sound systems canopy chairs events"
+                data-type="rentals-events"
+                data-search="rentals sound systems canopy chairs tents events speakers hire"
+            >
+
+                <img
+                    src="HomeCards/RentalsSoundCanopy-card.jpeg"
+                    alt="Rentals-Sound Systems and Canopy and Chairs"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Rentals-Sound Systems & Canopy and Chairs
+                    </h3>
+
+                    <p>
+                        Rent sound systems, canopies, tents and chairs for
+                        your events. Explore the one closser to you.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 24. BUILDING CONTRACTORS/MACHINERY CARD -->
+
+            <article
+                class="card building-contractors-card"
+                data-category="building contractors machinery construction"
+                data-type="building-contractors"
+                data-search="building contractors machinery construction engineers excavators concrete mixer"
+            >
+
+                <img
+                    src="HomeCards/Building-Contractor-Card.jpeg"
+                    alt="Building Contractors/Machinery-Excavators"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Building Contractors/Machinery
+                    </h3>
+
+                    <p>
+                        Hire building contractors, engineers and heavy
+                        construction machinery.
+                    </p>
+
+                </div>
+
+            </article>
+			
+	 <!-- 25. AIR CONDITION SPECIALIST-CARD-->
+
+            <article
+                class="card air-conditio-specialist-card"
+                data-category="air condition specialist location"
+                data-type="air-condition"
+                data-search="air condition specialist servicing aircon aircondition ac"
+            >
+
+                <img
+                    src="HomeCards/air condition specialist-card.jpeg"
+                    alt="Air Condition Specialist"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                        Aircondition Specialists
+                    </h3>
+
+                    <p>
+                        Look for airconditon, specialists/engineers near you and across Ghana.                     
+                    </p>
+
+                </div>
+
+            </article>		
+			
+	<!-- 26. ART AND DESIGNS AND SIGNS(3D)-CARD--> 
+
+            <article
+                class="card art-and-design-and-3D-signs-card"
+                data-category="art design signs(3D)"
+                data-type="art-design-3D-signs"
+                data-search="art design 3D signs sign 3dsign singn post"
+            >
+
+                <img
+                    src="HomeCards/Art and 3D designs and sign-card.jpeg"
+                    alt="Art And Designs  3D Signs"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                       Art & Designs And 3D Signs
+                    </h3>
+
+                    <p>
+                        Discover art works, and designs, 3D sign post near you and across Ghana.                     
+                    </p>
+
+                </div>
+
+            </article>				
+			
+<!-- 27. BAKERIES AND FLOUR WORK--> 
+
+            <article
+                class="card bakeries-flour-work-card"
+                data-category="bakeries flour"
+                data-type="bakeries-flour"
+                data-search="bakeries flour bread cake oven"
+            >
+
+                <img
+                    src="HomeCards/Bakeries and flour work company-card.jpeg"
+                    alt="Bakeries, And Flour Work"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                       Bakeries & Flour Work
+                    </h3>
+
+                    <p>
+                        Locate the best bakeries, and flour work-companies near you and across Ghana.                     
+                    </p>
+
+                </div>
+
+            </article>					
+			
+<!-- 28. BOREHOLE DRILLING COMPANY-->
+
+            <article
+                class="card borehole-drilling-card"
+                data-category="borehole drilling"
+                data-type="borehole-drilling"
+                data-search="borehole drilling waterworks driller"
+            >
+
+                <img
+                    src="HomeCards/Borehole Drilling Company-card.jpeg"
+                    alt="Borehole Drilling Company"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                       Borehole Drilling Company
+                    </h3>
+
+                    <p>
+                        Find the best Borehole Drilling Companies near you and across Ghana.                     
+                    </p>
+
+                </div>
+
+            </article>				
+			
+<!-- 29. BUY AND SELL GOLD AND MINERALS-->
+
+            <article
+                class="card buy-sell-gold-mineral-card"
+                data-category="buy sell gold mineral"
+                data-type="buy-sell-gold-mineral"
+                data-search="buy sell gold mineral diamond"
+            >
+
+                <img
+                    src="HomeCards/buy and sell gold and mineral-card.jpeg"
+                    alt="Buy And Sell Gold And Minerals"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                      Buy & Sell Gold And Minerals
+                    </h3>
+
+                    <p>
+                        Look for mineral shops (buy and sell gold and minerals) across Ghana.                     
+                    </p>
+
+                </div>
+
+            </article>			
+			
+<!-- 30. FUEL STATION-->
+
+            <article
+                class="card fuel-station-card"
+                data-category="fuel station"
+                data-type="fuel-station"
+                data-search="fuel petrol diesel supper kerosene gas station"
+            >
+
+                <img
+                    src="HomeCards/Fuel Station-card.jpeg"
+                    alt="Fuel Station(Petrol-Diesel-Gas)"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                      Fuel Station(Petrol-Diesel-Gas-Kerosene)
+                    </h3>
+
+                    <p>
+                        Find the best and immediate fuel station near you and across Ghana.                     
+                    </p>
+
+                </div>
+
+            </article>					
+
+
+<!-- 31. FURNITURE WORKS AND CARPENTRY WORKSHOP-->
+
+            <article
+                class="card furniture-carpentry-workshop-card"
+                data-category="furniture carpentry workshop"
+                data-type="furniture-carpentry-workshop"
+                data-search="furniture carpentry carpenter woodwork wardrobe table chair roofing sofa bed"
+            >
+
+                <img
+                    src="HomeCards/furniture works and carpentry workshop-card.jpeg"
+                    alt="Furniture Works and Carpentry Workshop"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                      Furniture Works & Carpentry Workshop
+                    </h3>
+
+                    <p>
+                        Discover furniture works and carpentry workshops in your area and across Ghana.                     
+                    </p>
+
+                </div>
+
+            </article>			
+		
+<!-- 32. GENERAL REPAIRS-->
+
+            <article
+                class="card general-repairs-card"
+                data-category="general repairs"
+                data-type="general-repairs"
+                data-search="repairs fridge kettle blender  microwave iron tv television fan repairers"
+            >
+
+                <img
+                    src="HomeCards/Geneneral repairs-card.png"
+                    alt="Geneneral Repairs"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                      Geneneral Repairs & Repairers 
+                    </h3>
+
+                    <p>
+                        Find home appliances(blender, fun, microwave, tv, kettle etc) repairers near you and across Ghana.                     
+                    </p>
+
+                </div>
+
+            </article>					
+		
+<!-- 33. HOME INTERIOR DECO AND LUXURY-->
+
+            <article
+                class="card home-interior-deco-luxury-card"
+                data-category="home interior deco luxury"
+                data-type="home-interior-deco-luxury"
+                data-search="home decoration deco luxury  interior wallpapers"
+            >
+
+                <img
+                    src="HomeCards/home interior deco and luxury-card.jpeg"
+                    alt="Home Interior Deco And Luxury"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                      Home Interior Deco & Luxury
+                    </h3>
+
+                    <p>
+                        Explore the best home interior deco and luxury-designs(wallpapers, stickers, curtains etc) near you and across Ghana.
+                      
+                    </p>
+
+                </div>
+
+            </article>				
+			
+<!-- 34. MECHANIC SHOP AND CAR SPRAY-->
+
+            <article
+                class="card mechanic-shop-car-spray-card"
+                data-category="mechanic shop car spray"
+                data-type="mechanic-shop-car-spray"
+                data-search="mechanic fitter straighter electrician, automechanic car spray vulcaniser vulcanizer"
+            >
+
+                <img
+                    src="HomeCards/mechanic shop and car spray-card.jpeg"
+                    alt="Mechanic Shop And Car Spray"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                     Mechanic Shop & Car Spray & Vulcaniser
+                    </h3>
+
+                    <p>
+                        Locate the immediate mechanic & vulcaniser shop near you and across Ghana.
+                      
+                    </p>
+
+                </div>
+
+            </article>				
+					
+<!-- 35. PERFUMES AND COSMETICS SHOP-->
+
+            <article
+                class="card perfumes-cometics-card"
+                data-category="perfumes cometics"
+                data-type="perfumes-cometics"
+                data-search="cometics perfumes body lotion cream deodorant bodysplash hair-food"
+            >
+
+                <img
+                    src="HomeCards/perfumes and cosmetics-card.jpeg"
+                    alt="Perfumes & Cosmetics Shops"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                     Perfumes & Cosmetics Shops
+                    </h3>
+
+                    <p>
+                        Discover the best Perfumes & Cosmetics Shops near you and across Ghana.
+                      
+                    </p>
+
+                </div>
+
+            </article>	
+			
+			
+<!-- 36. SOFT DRINKS BOTTLE AND SACHET WATER DEPOT-->
+
+            <article
+                class="card soft-drinks-water-depot-card"
+                data-category="soft drinks water depot"
+                data-type="soft-drinks-water-depot"
+                data-search="drinks soft-drink water depot bottle sachet"
+            >
+
+                <img
+                    src="HomeCards/Soft Drinks, and bottle and sachet water Depot-card.jpeg"
+                    alt="Soft Drinks & Bottle/Sachet Water Depot"
+                >
+
+                <div class="card-content">
+
+                    <h3>
+                     Soft Drinks & Bottle/Sachet Water Depot
+                    </h3>
+
+                    <p>
+                        Find soft drinks & bottle-scachet water Depot near you and across Ghana.
+                      
+                    </p>
+
+                </div>
+
+            </article>						
+			
+		
+
+        </section>
+
+    </main>
+
+<!-- =====================================================
+         FOOTER
+====================================================== -->
+
+<footer id="contact">
+
+    <p class="footer-tagline">
+        © 2026 FindMeGh.com.
+        Connecting People, Places &
+        Opportunities Across Ghana.
+    </p>
+
+    <div class="footer-logo">
+        <img src="images/fm short.png" alt="FindMeGh" class="fm-footer-logo">
+        <img src="images/ps1techLogonn.png" alt="ps1Technologies">
+    </div>
+
+    <div class="footer-bottom">
+
+        <!-- ARTICLE -->
+        <div class="article">
+
+            <h1>FindMeGh.com</h1>
+
+            <ul>
+                <li>Market People</li>
+                <li>Financial Institutions</li>
+                <li>Beauty/Salon</li>
+                <li>Hotels and Hostels</li>
+                <li>Passports/Birth Certificates/Registry</li>
+                <li>And many more you can promote on FindMeGH Marketplace</li>
+            </ul>
+
+            <p class="footer-copy">
+                Powered By ps1Technologies
+            </p>
+
+        </div>
+
+
+
+       <!-- CONTACTS 
+<div class="footer-contact">
+
+    <h2>CONTACT US</h2>
+
+    <a>
+        <i class="fa-brands fa-whatsapp"></i> +233248711112
+    </a>
+
+    <a>
+        <i class="fa-brands fa-whatsapp"></i> +233240395111
+    </a>
+
+    <a>
+        <i class="fa-solid fa-phone"></i> +233502423016
+    </a>
+
+    <a>
+        <i class="fa-solid fa-envelope"></i> malowkofi.36@gmail.com
+    </a> -->
+
+    <!-- CHAT US HERE -->
+    <div class="footer-chat">
+
+        <h3>Need Help?</h3>
+
+        <button class="chat-us-here" type="button">
+            <i class="fa-solid fa-comments"></i>
+            Chat Us Here
+        </button>
+
+    </div>
+
+</div>
+
+    </div>
+
+</footer>
+
+
+    <!-- =====================================================
+         HOMEPAGE MODAL
+    ====================================================== -->
+
+    <div id="homepage-modal">
+
+
+        <div class="modal-content">
+
+
+            <button
+                class="modal-x"
+                type="button"
+                onclick="closeHomepageModal()"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+            <img src="images/fm short.png" alt="FindMeGh" class="popup-logo">
+
+
+            <h3>
+                Welcome To FindMeGh | Market Platform
+            </h3>
+
+
+            <p>
+                Find people, places, services,
+                businesses and opportunities
+                across Ghana.
+            </p>
+
+
+            <button
+                class="modal-close-btn"
+                type="button"
+                onclick="closeHomepageModal()"
+            >
+                Continue
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         AD POPUP
+    ====================================================== -->
+
+    <div id="adPopup">
+
+
+        <div class="ad-box">
+
+
+            <button
+                class="ad-close"
+                type="button"
+                onclick="closeAd()"
+                aria-label="Close advertisement"
+            >
+                ×
+            </button>
+
+
+            <img src="images/fm short.png" alt="FindMeGh" class="popup-logo">
+
+
+            <h3>
+                FindMeGh.com
+            </h3>
+
+
+            <p>
+                Discover people, places,
+                services and opportunities
+                across Ghana.
+            </p>
+
+
+            <button
+                class="modal-close-btn"
+                type="button"
+                onclick="closeAd()"
+            >
+                Continue
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+<!-- =====================================================
+         CHAT BUTTON
+    ===================================================== -->
+
+    <button
+        class="chat-button"
+        id="chatButton"
+        onclick="toggleChat()"
+        aria-label="Open chat"
+        title="chat us">
+
+        💬
+
+    </button>
+
+
+
+    <!-- =====================================================
+         CHAT WINDOW
+    ===================================================== -->
+
+    <div
+        class="chat-box"
+        id="chatBox">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================= -->
+
+        <div class="chat-header">
+
+
+            <div class="chat-header-left">
+
+
+                <!-- CHAT PROFILE IMAGE -->
+
+                <div class="chat-avatar">
+
+                    <img
+                        src="images/kofiS.png"
+                        alt="FMGh"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='👤';">
+
+                </div>
+
+
+                <div>
+
+                    <div class="chat-title">
+
+                        FindMeGh Assistant
+                        <br>
+
+                        <span style="
+                            font-size: 10px;
+                            font-weight: normal;
+                            opacity: 0.9;
+                        ">
+                            Powered by ps1Technologies
+                        </span>
+
+                    </div>
+
+
+                    <div class="chat-status">
+
+                        ● Online • Ready to help
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="chat-close"
+                onclick="toggleChat()"
+                aria-label="Close chat">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CHAT MESSAGES
+        ================================================= -->
+
+        <div
+            class="chat-messages"
+            id="chatMessages">
+
+
+            <div class="bot-message">
+
+           👋 Hello! good day, Welcome to <strong>FindMeGh | Market Platform.</strong>
+            <br><br>
+            I am your virtual assistant. How can I help you today?
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             QUICK REPLIES
+        ================================================= -->
+
+        <div class="quick-replies">
+
+
+            <button
+                onclick="quickMessage('What is FindMeGh?')">
+
+                FindMeGh
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('What services do you offer?')">
+
+                Services
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('How can I contact you?')">
+
+                Contact
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('Help')">
+
+                Help
+
+            </button>
+			
+            <button
+            onclick="quickMessage('Talk to management')">
+
+            Talk To Management
+
+        </button>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             INPUT
+        ================================================= -->
+
+        <div class="chat-input-area">
+
+
+            <input
+                type="text"
+                id="chatInput"
+                class="chat-input"
+                placeholder="Type a message..."
+                autocomplete="off"
+                onkeydown="handleEnter(event)">
+
+
+            <button
+                class="chat-send"
+                onclick="sendMessage()"
+                aria-label="Send message">
+
+                ➤
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+/* =====================================================
+   BACKGROUND IMAGE SLIDER
+===================================================== */
+
+const backgroundImages = [
+    "images/Land And Buildings-card.jpg",
+    "images/Offinso-College-of-Education.jpeg",
+    "images/SchoolsCampus.jpeg",
+    "images/homeSlider01.jpg",
+    "images/carsKeke2.jpeg",
+    "images/menSlid02.jpg",
+    "images/BuildingMaterials-card.jpeg",
+    "images/menSlid01.jpg",
+	"images/BuyAndSell-Cars-Keke-card.JPG",
+    "images/ShoppingMall-card.JPEG",
+	"images/FarmProduce-card.JPEG",
+    "images/BanksLoansFinancialns-card.JPEG",
+    "images/Building-Contractor-Card.JPEG",
+	"images/WoodAndMetal-card.JPEG",
+    "images/Jobs-Vacancies-card.jpeg",
+    "images/FoodRestaurantsBar-Card.jpeg",
+    "images/Herbal-Hospitals-card.jpeg",
+    "images/SalonBatbar-Card.JPEG",
+    "images/HomeAppliances-card.JPEG",
+    "images/Vibrant West African Market Stall.png"
+];
+
+let currentIndex = 0;
+
+
+/* =====================================================
+   LOAD BACKGROUND
+===================================================== */
+
+function loadBackground(index) {
+
+    if (!backgroundImages.length) return;
+
+    const imagePath = backgroundImages[index];
+    const img = new Image();
+
+    img.onload = function () {
+        document.body.style.backgroundImage =
+            `url("${imagePath}")`;
+    };
+
+    img.onerror = function () {
+        console.warn(
+            "Background image could not be loaded:",
+            imagePath
+        );
+    };
+
+    img.src = imagePath;
+}
+
+
+/* =====================================================
+   ROTATE BACKGROUND
+===================================================== */
+
+function rotateBackground() {
+
+    loadBackground(currentIndex);
+
+    currentIndex =
+        (currentIndex + 1) % backgroundImages.length;
+}
+
+rotateBackground();
+
+setInterval(rotateBackground, 5000);
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const closeSidebarButton = document.getElementById("closeSidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    if (!menuToggle || !sidebar) {
+        console.error(
+            "FindMeGh Sidebar: menuToggle or sidebar is missing."
+        );
+        return;
+    }
+
+    /* OPEN SIDEBAR */
+
+    function openSidebar() {
+
+        sidebar.classList.add("active");
+
+        if (sidebarOverlay) {
+            sidebarOverlay.classList.add("active");
+        }
+
+        document.body.classList.add("sidebar-open");
+
+        menuToggle.setAttribute("aria-expanded", "true");
+        sidebar.setAttribute("aria-hidden", "false");
+    }
+
+    /* CLOSE SIDEBAR */
+
+    function closeSidebarMenu() {
+
+        sidebar.classList.remove("active");
+
+        if (sidebarOverlay) {
+            sidebarOverlay.classList.remove("active");
+        }
+
+        document.body.classList.remove("sidebar-open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        sidebar.setAttribute("aria-hidden", "true");
+    }
+
+    /* HAMBURGER */
+
+    menuToggle.addEventListener("click", function (event) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (sidebar.classList.contains("active")) {
+            closeSidebarMenu();
+        } else {
+            openSidebar();
+        }
+    });
+
+    /* CLOSE BUTTON */
+
+    if (closeSidebarButton) {
+
+        closeSidebarButton.addEventListener("click", function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            closeSidebarMenu();
+        });
+    }
+
+    /* OVERLAY */
+
+    if (sidebarOverlay) {
+
+        sidebarOverlay.addEventListener("click", function () {
+            closeSidebarMenu();
+        });
+    }
+
+    /* SIDEBAR LINKS */
+
+    sidebar.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+            closeSidebarMenu();
+        });
+    });
+
+    /* ESCAPE */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeSidebarMenu();
+        }
+    });
+
+    /* CLOSE SIDEBAR WHEN SCREEN BECOMES DESKTOP SIZE */
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 900) {
+            closeSidebarMenu();
+        }
+    });
+
+    closeSidebarMenu();
+
+});
+
+
+/* =====================================================
+   SPLASH SCREEN
+===================================================== */
+
+window.addEventListener("DOMContentLoaded", function () {
+
+    const splashScreen = document.getElementById("splash-screen");
+    const splashAudio = document.getElementById("splash-audio");
+    const modalAudio = document.getElementById("modal-audio");
+    const homepageModal = document.getElementById("homepage-modal");
+
+    let splashActive = true;
+
+    /* PLAY SOUND */
+
+    function playWhenAllowed(audio, isStillWanted) {
+
+        if (!audio) return;
+
+        audio.play().catch(function () {
+
+            const events = ["click", "touchstart", "keydown"];
+
+            function unlock() {
+
+                events.forEach(function (e) {
+                    document.removeEventListener(e, unlock);
+                });
+
+                if (isStillWanted()) {
+                    audio.play().catch(function () {});
+                }
+            }
+
+            events.forEach(function (e) {
+                document.addEventListener(e, unlock);
+            });
+
+        });
+    }
+
+    /* SPLASH AUDIO */
+
+    playWhenAllowed(splashAudio, function () {
+        return splashActive;
+    });
+
+    /* HIDE SPLASH */
+
+    setTimeout(function () {
+
+        splashActive = false;
+
+        if (splashAudio) {
+            splashAudio.pause();
+            splashAudio.currentTime = 0;
+        }
+
+        if (splashScreen) {
+            splashScreen.classList.add("hide");
+        }
+
+        /* SHOW MODAL + PLAY MODAL AUDIO */
+
+        setTimeout(function () {
+
+            if (homepageModal) {
+                homepageModal.classList.add("show");
+            }
+
+            playWhenAllowed(modalAudio, function () {
+
+                return homepageModal &&
+                    homepageModal.classList.contains("show");
+            });
+
+        }, 400);
+
+    }, 6700);
+
+});
+
+
+/* =====================================================
+   CLOSE HOMEPAGE MODAL
+===================================================== */
+
+function closeHomepageModal() {
+
+    const homepageModal =
+        document.getElementById("homepage-modal");
+
+    const modalAudio =
+        document.getElementById("modal-audio");
+
+    if (homepageModal) {
+        homepageModal.classList.remove("show");
+    }
+
+    if (modalAudio) {
+        modalAudio.pause();
+        modalAudio.currentTime = 0;
+    }
+}
+
+
+/* =====================================================
+   AD POPUP
+===================================================== */
+
+function showAd() {
+
+    const adPopup = document.getElementById("adPopup");
+
+    if (!adPopup) return;
+
+    adPopup.classList.remove("ad-hide");
+    adPopup.style.display = "flex";
+
+    requestAnimationFrame(function () {
+
+        requestAnimationFrame(function () {
+            adPopup.classList.add("ad-show");
+        });
+
+    });
+
+    setTimeout(function () {
+        closeAd();
+    }, 5000);
+}
+
+
+/* =====================================================
+   CLOSE AD
+===================================================== */
+
+function closeAd() {
+
+    const adPopup = document.getElementById("adPopup");
+
+    if (!adPopup) return;
+
+    adPopup.classList.remove("ad-show");
+    adPopup.classList.add("ad-hide");
+
+    setTimeout(function () {
+
+        adPopup.style.display = "none";
+        adPopup.classList.remove("ad-hide");
+
+    }, 400);
+}
+
+
+/* =====================================================
+   AD EVERY 2 MINUTES
+===================================================== */
+
+setInterval(showAd, 120000);
+
+
+/* =====================================================
+   FINDMEGH SEARCH & FILTER
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("siteSearch");
+    const searchButton = document.getElementById("searchButton");
+    const clearButton = document.getElementById("clearButton");
+    const searchMessage = document.getElementById("searchMessage");
+
+
+    /* SEARCHABLE CARDS */
+
+    const searchableSelectors = [
+        ".schools-campuses-card",
+        ".banks-financial-card",
+        ".food-restaurants-card",
+        ".hotels-hostels-card",
+        ".salon-beauty-barber-card",
+        ".registry-card",
+        ".fashion-boutique-card",
+        ".shopping-mall-card",
+        ".agri-chemicals-card",
+        ".pharmacy-shops-card",
+        ".hospitals-herbal-card",
+        ".buy-sell-vehicles-card",
+        ".buy-sell-land-card",
+        ".apartments-rents-card",
+        ".jobs-vacancies-card",
+        ".remedials-waec-card",
+        ".farm-produce-card",
+        ".printing-stationary-card",
+        ".home-appliances-card",
+        ".phones-laptops-card",
+        ".building-materials-card",
+        ".woods-metal-work-card",
+        ".rentals-events-card",
+        ".building-contractors-card",
+		".air-conditio-specialist-card",
+		".art-and-design-and-3D-signs-card",
+		".bakeries-flour-work-card",
+		".borehole-drilling-card",
+		".buy-sell-gold-mineral-card",
+		".fuel-station-card",
+		".furniture-carpentry-workshop-card",
+		".general-repairs-card",
+		".home-interior-deco-luxury-card",
+		".mechanic-shop-car-spray-card",
+		".perfumes-cometics-card",
+		".soft-drinks-water-depot-card"
+    ];
+
+    /* GET CARDS */
+
+    function getSearchableItems() {
+
+        const items = [];
+
+        searchableSelectors.forEach(function (selector) {
+
+            document.querySelectorAll(selector).forEach(function (item) {
+
+                if (!items.includes(item)) {
+                    items.push(item);
+                }
+            });
+        });
+
+        return items;
+    }
+
+    /* CLEAN TEXT */
+
+    function cleanText(text) {
+
+        return String(text || "")
+            .toLowerCase()
+            .trim()
+            .replace(/\s+/g, " ");
+    }
+
+    /* SHOW MESSAGE */
+
+    function showSearchMessage(message) {
+
+        if (!searchMessage) return;
+
+        searchMessage.textContent = message;
+        searchMessage.classList.add("show");
+    }
+
+    /* HIDE MESSAGE */
+
+    function hideSearchMessage() {
+
+        if (!searchMessage) return;
+
+        searchMessage.textContent = "";
+        searchMessage.classList.remove("show");
+    }
+
+    /* PERFORM SEARCH */
+
+    function performSearch() {
+
+        if (!searchInput) return;
+
+        const searchText = cleanText(searchInput.value);
+        const items = getSearchableItems();
+
+        /* EMPTY SEARCH */
+
+        if (searchText === "") {
+
+            items.forEach(function (item) {
+                item.style.display = "";
+            });
+
+            showSearchMessage(
+                "Please enter an item or service to search."
+            );
+
+            return;
+        }
+
+        /* SEARCH WORDS */
+
+        const words = searchText.split(" ").filter(Boolean);
+
+        let found = 0;
+
+        /* CHECK CARDS */
+
+        items.forEach(function (item) {
+
+            const itemText = cleanText(item.innerText);
+
+            const category = cleanText(
+                item.getAttribute("data-category")
+            );
+
+            const type = cleanText(
+                item.getAttribute("data-type")
+            );
+
+            const dataSearch = cleanText(
+                item.getAttribute("data-search")
+            );
+
+            const searchableText =
+                itemText + " " +
+                category + " " +
+                type + " " +
+                dataSearch;
+
+            const matches = words.every(function (word) {
+                return searchableText.includes(word);
+            });
+
+            if (matches) {
+                item.style.display = "";
+                found++;
+            } else {
+                item.style.display = "none";
+            }
+        });
+
+        /* RESULT MESSAGE */
+
+        if (found === 0) {
+
+            showSearchMessage(
+                'No results found for "' + searchText + '".'
+            );
+
+        } else {
+
+            showSearchMessage(
+                found +
+                (found === 1
+                    ? " result found."
+                    : " results found.")
+            );
+        }
+    }
+
+    /* SEARCH BUTTON */
+
+    if (searchButton) {
+
+        searchButton.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+            performSearch();
+        });
+    }
+
+    /* ENTER KEY */
+
+    if (searchInput) {
+
+        searchInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                performSearch();
+            }
+        });
+
+        /* TYPING */
+
+        searchInput.addEventListener("input", function () {
+
+            hideSearchMessage();
+
+            if (searchInput.value.trim() === "") {
+
+                getSearchableItems().forEach(function (item) {
+                    item.style.display = "";
+                });
+            }
+        });
+    }
+
+    /* CLEAR */
+
+    if (clearButton) {
+
+        clearButton.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            if (searchInput) {
+                searchInput.value = "";
+            }
+
+            getSearchableItems().forEach(function (item) {
+                item.style.display = "";
+            });
+
+            hideSearchMessage();
+
+            if (searchInput) {
+                searchInput.focus();
+            }
+        });
+    }
+
+    /* CLICK OUTSIDE */
+
+    document.addEventListener("click", function (event) {
+
+        if (event.target.closest("#searchButton")) return;
+        if (event.target.closest("#clearButton")) return;
+        if (event.target.closest("#searchMessage")) return;
+
+        hideSearchMessage();
+    });
+
+    /* ANY KEY */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Enter" &&
+            document.activeElement === searchInput
+        ) {
+            return;
+        }
+
+        hideSearchMessage();
+    });
+
+});
+
+
+/* =====================================================
+   CLOSE MODAL WHEN CLICKING OUTSIDE
+===================================================== */
+
+document.addEventListener("click", function (event) {
+
+    const modal = document.getElementById("homepage-modal");
+
+    if (modal && event.target === modal) {
+        closeHomepageModal();
+    }
+});
+
+
+/* =====================================================
+   ESCAPE CLOSES MODAL
+===================================================== */
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+        closeHomepageModal();
+    }
+});
+
+
+/* =====================================================
+   CHATBOT — OPEN / CLOSE CHAT
+===================================================== */
+
+function toggleChat() {
+
+    const chatBox = document.getElementById("chatBox");
+    const chatInput = document.getElementById("chatInput");
+
+    if (!chatBox) {
+        console.error("FindMeGh Chatbot: chatBox is missing.");
+        return;
+    }
+
+    if (chatBox.style.display === "flex") {
+
+        chatBox.style.display = "none";
+
+    } else {
+
+        chatBox.style.display = "flex";
+
+        if (chatInput) {
+            chatInput.focus();
+        }
+
+        scrollChat();
+    }
+}
+
+
+/* =====================================================
+   CHATBOT — OPEN ONLY (used by the footer button)
+===================================================== */
+
+function openChat() {
+
+    const chatBox = document.getElementById("chatBox");
+    const chatInput = document.getElementById("chatInput");
+
+    if (!chatBox) {
+        console.error("FindMeGh Chatbot: chatBox is missing.");
+        return;
+    }
+
+    chatBox.style.display = "flex";
+
+    if (chatInput) {
+        chatInput.focus();
+    }
+
+    scrollChat();
+}
+
+
+/* =====================================================
+   FOOTER — CHAT US HERE BUTTON
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chatUsHere = document.querySelector(".chat-us-here");
+
+    if (chatUsHere) {
+
+        chatUsHere.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            openChat();
+        });
+    }
+});
+
+
+/* =====================================================
+   SEND MESSAGE AND TIME TO RESPOND (500)
+===================================================== */
+
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+
+    if (!input) return;
+
+    const message = input.value.trim();
+
+    if (message === "") return;
+
+    addUserMessage(message);
+
+    input.value = "";
+
+    setTimeout(function () {
+        botReply(message);
+    }, 500);
+}
+
+
+/* =====================================================
+   ENTER KEY
+===================================================== */
+
+function handleEnter(event) {
+
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendMessage();
+    }
+}
+
+
+/* =====================================================
+   USER MESSAGE
+===================================================== */
+
+function addUserMessage(message) {
+
+    const messages = document.getElementById("chatMessages");
+
+    if (!messages) return;
+
+    const div = document.createElement("div");
+
+    div.className = "user-message";
+    div.textContent = message;
+
+    messages.appendChild(div);
+
+    scrollChat();
+}
+
+
+/* =====================================================
+   BOT MESSAGE
+===================================================== */
+
+function addBotMessage(message) {
+
+    const messages = document.getElementById("chatMessages");
+
+    if (!messages) return;
+
+    const div = document.createElement("div");
+
+    div.className = "bot-message";
+    div.innerHTML = message;
+
+    messages.appendChild(div);
+
+    scrollChat();
+}
+
+
+/* =====================================================
+   TALK TO A PERSON — WHATSAPP SUPPORT
+===================================================== */
+
+const chatWhatsAppNumber = "233248711112";
+
+let lastUserQuestion = "";
+
+function wantsHuman(text) {
+
+    const words = [
+        "person",
+        "human",
+        "agent",
+        "someone",
+        "staff",
+        "support",
+        "whatsapp",
+        "talk to",
+        "speak to",
+        "chat with"
+    ];
+
+    return words.some(function (word) {
+        return text.includes(word);
+    });
+}
+
+
+function humanChatLink() {
+
+    const text = lastUserQuestion
+        ? "Hello, I was chatting on your website. My question: " + lastUserQuestion
+        : "Hello, I was chatting on your website and I would like to talk to someone.";
+
+    return "https://wa.me/" +
+        chatWhatsAppNumber +
+        "?text=" +
+        encodeURIComponent(text);
+}
+
+
+/* =====================================================
+   FINDMEGH CHATBOT RESPONSES
+===================================================== */
+
+function botReply(message) {
+
+    const text = message.toLowerCase();
+
+    /* TALK TO A PERSON */
+
+    if (wantsHuman(text)) {
+
+        addBotMessage(
+              "<strong>Sure!</strong> 😊 Tap the button below to chat with us directly on WhatsApp.<br><br>" +
+
+            "<a href='" + humanChatLink() + "' target='_blank' rel='noopener noreferrer' " +
+
+            "style='display:inline-block;background:#25D366;color:white;" +
+            "padding:8px 14px;border-radius:20px;text-decoration:none;" +
+            "font-weight:bold;'>💬 Chat on WhatsApp</a>"
+        );
+
+        return;
+    }
+
+    /* REMEMBER THE LAST QUESTION */
+
+    lastUserQuestion = message;
+
+    /* GREETING */
+
+    if (
+        text.includes("hello")||
+        text.includes("hi") ||
+        text.includes("hey")||
+		text.includes("sup")||
+		text.includes("good afternoon")||
+		text.includes("afternoon")||
+		text.includes("good morning")||
+		text.includes("morning")||
+		text.includes("good day")||
+		text.includes("good evening")||
+		text.includes("evening")||
+		text.includes("👋")||
+		text.includes("buddy")
+           ) 
+	{
+
+        addBotMessage(
+            "👋 Hello! good day, Welcome to <strong>FindMeGh | Market Platform.</strong>"
+            + "<br><br>"
+            + "I am your virtual assistant. How can I help you today?"
+        );
+       
+    }
+
+    /* FINDMEGH */
+
+    else if (
+        text.includes("findmegh")||
+		text.includes("findmegh.com")||
+		text.includes("findme")||
+		text.includes("findme market")||
+		text.includes("about")||
+		text.includes("who are you")||
+        text.includes("what is findmegh")
+           ) 
+	{
+
+        addBotMessage(
+            "<strong><u>FindMeGh | Market</u></strong> is a Ghanaian marketplace platform."
+            + "<br><br>"
+            + "We connect people, places, businesses and opportunities across Ghana."
+            + "<br><br>"
+            + "Our aim is to make discovering and promoting goods and services across Ghana - making it easier and faster to <strong> Find.</strong>"
+			
+        );
+    }
+
+    /* SERVICES */
+
+    else if (
+        text.includes("service") ||
+        text.includes("services") ||
+        text.includes("marketplace") ||
+        text.includes("offer") ||
+        text.includes("category") ||
+        text.includes("categories")
+           ) 
+	
+	
+	{
+
+        addBotMessage(
+            "Here are some services you can explore on <strong><u>FindMeGh | Market:</u></strong>"
+            + "<br><br>"
+            + "🛒 General Market Promo"
+            + "<br>"
+            + "🏦 Financial Institutions"
+            + "<br>"
+            + "💇 Beauty / Salon"
+            + "<br>"
+            + "🏨 Hotels and Hostels"
+            + "<br>"
+            + "📄 Passports & Birth Certificates"
+            + "<br>"
+            + "🏢 Registry Services"
+			+ "<br>"
+            + "🛺 🚘 Buy & Sell Cars and Keke (Pragyia)"
+			+ "<br>"
+            + "🏗️ Find Contractors"
+			+ "<br>"
+            + "🏛️ Buy & Sell Lands And Buildings (Properties)"
+			+ "<br>"
+            + "🏣 Find The Best Schools, Students Propectus, Campuses Near You"
+			+ "<br>"
+            + "🐄🌱 Buy & Sell Your Farm Produce"
+			+ "<br>"
+            + "👨‍🔧 Locate Mechanic & Car Spraying Shops"
+			+ "<br>"
+            + "‍‍👨‍⚕️ Explore Job Offers, Employment and Employees"
+			+ "<br>"
+            + "💃 Discover The Best Fashion & Boutique, Designers Near You And Across Ghana"
+			+ "<br>"
+            + "👨‍🎓 The Best Remedial Schools & NOV/DEC Registeration, Home Teachers And Facilitators"
+			+ "<br>"
+            + "⚠️ And Many More On <strong>FindMeGh.com | Market..</strong>"
+			
+        );
+    }
+
+    /* CONTACT */
+
+    else if (
+	    text.includes("contact") ||
+        text.includes("phone") ||
+        text.includes("email") ||
+        text.includes("reach") ||
+		text.includes("📞")
+	
+	   )
+	{
+
+        addBotMessage(
+            "📞 You can contact us through our Contact Us section:<br><br>" +
+
+            "WhatsApp: <a href='https://wa.me/233248711112' target='_blank' rel='noopener noreferrer'>+233248711112</a><br>" +
+
+            "WhatsApp: <a href='https://wa.me/233240395111' target='_blank' rel='noopener noreferrer'>+233240395111</a><br>" +
+
+            "Phone: <a href='tel:+233502423016'>+233502423016</a><br>" +
+
+            "Email: <a href='mailto:malowkofi.36@gmail.com'>malowkofi.36@gmail.com</a>"
+        );
+    }
+
+    /* HELP */
+
+    else if (text.includes("help")) {
+
+        addBotMessage(
+             "I can help you learn about <strong><u>FindMeGh | Market,</u></strong> our services and how to navigate the website. You can also ask to speak with the management."
+        );
+    }
+
+    /* THANK YOU */
+
+    else if (text.includes("thank")|| text.includes("great")|| text.includes("👍")|| text.includes("✊")|| text.includes("🙌")||text.includes("good")||text.includes("ok")) {
+
+        addBotMessage(
+            "<strong>You're welcome!</strong> 😊 I'm glad you got what you were looking for.."
+        );
+    }
+
+    /* DEFAULT */
+
+    else {
+
+        addBotMessage(
+            "<strong>Oop! 🤦‍ sorry.</strong> I can't assist you with what you are looking for. Try asking me about <strong>FindMeGh</strong>, <strong>Services</strong>, <strong>Contact</strong>, or <strong>Help</strong> or try talkig to management(Tap on-<strong>Talk To Management</strong> - button)"
+        );
+    }
+}
+
+
+/* =====================================================
+   QUICK MESSAGE
+===================================================== */
+
+function quickMessage(message) {
+
+    const input = document.getElementById("chatInput");
+
+    if (!input) return;
+
+    input.value = message;
+
+    sendMessage();
+}
+
+
+/* =====================================================
+   SCROLL CHAT TO BOTTOM
+===================================================== */
+
+function scrollChat() {
+
+    const messages = document.getElementById("chatMessages");
+
+    if (messages) {
+        messages.scrollTop = messages.scrollHeight;
+    }
+}
+
+
+
+/* =====================================================
+   AUTO TOOLTIPS (cards, menus & buttons)
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    function getCleanLabel(el) {
+        const clone = el.cloneNode(true);
+        clone.querySelectorAll("script, style, audio, svg").forEach(function (n) {
+            n.remove();
+        });
+        return clone.innerText.replace(/\s+/g, " ").trim();
+    }
+
+    // Cards: heading + description
+    document.querySelectorAll(".card").forEach(function (card) {
+        const heading = card.querySelector("h3");
+        const desc = card.querySelector("p");
+        const parts = [];
+        if (heading) parts.push(heading.innerText.trim());
+        if (desc) parts.push(desc.innerText.trim());
+        if (parts.length) card.setAttribute("title", parts.join(" — "));
+    });
+
+    // Menus (desktop nav, sidebar links, chat quick replies)
+    document.querySelectorAll(".main-nav a, .sidebar-menu a, .quick-replies button").forEach(function (el) {
+        const text = getCleanLabel(el) || el.getAttribute("aria-label") || "";
+        if (text) el.setAttribute("title", text.trim());
+    });
+
+    // Buttons (search, clear, chat, footer chat, modals, sidebar toggles)
+    document.querySelectorAll("button").forEach(function (btn) {
+        if (btn.closest(".quick-replies")) return;
+        const text = getCleanLabel(btn) || btn.getAttribute("aria-label") || "";
+        if (text) btn.setAttribute("title", text.trim());
+    });
+
+    // Explicit overrides requested for menu, search bar, and chatbot
+    const menuToggle = document.getElementById("menuToggle");
+    if (menuToggle) menuToggle.setAttribute("title", "Find product or services");
+
+    const siteSearch = document.getElementById("siteSearch");
+    if (siteSearch) siteSearch.setAttribute("title", "search services as you type here");
+
+    const chatButton = document.getElementById("chatButton");
+    if (chatButton) chatButton.setAttribute("title", "chat us");
+
+});
+
+    </script>
+
+</body>
+
+</html>
