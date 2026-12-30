@@ -964,7 +964,7 @@ body {
     class="about-left-brand"
     title="FindMeGH by ps1Technologies — Return to homepage">
     <img
-        src="images/full transparent_about.PNG"
+        src="images/full transparent_about.png"
         alt="FindMe | Market"
     >
 </a>
@@ -1070,7 +1070,7 @@ body {
             <div class="management-card">
                 <div class="person-photo-frame">
                     <img
-                        src="images/kofireed2.PNG"
+                        src="images/kofireed2.png"
                         alt="Abraham Amponsah Kofi - CEO"
                         loading="lazy"
                     >
@@ -1151,7 +1151,7 @@ body {
             id="contactUsBtn"
             class="contact-button"
             title="Open the FindMeGh Contact Us form to send a message on WhatsApp"
-            onclick="return findme_contactform(event);">
+            >
             CONTACT US
         </a>
     </div>
@@ -1197,7 +1197,7 @@ body {
 
             <div class="chat-avatar" title="FindMeGh Assistant avatar">
                 <img
-                    src="images/kofiS.PNG"
+                    src="images/kofiS.png"
                     alt="FindMeGh Assistant"
                     onerror="this.style.display='none'; this.parentElement.textContent='👤';"
                 >
@@ -1458,9 +1458,9 @@ function botReply(message) {
     /* GREETINGS */
     if (
         text.includes("hello")||
-        text.includes("hi") ||
+        /\bhi\b/.test(text) ||
         text.includes("hey")||
-		text.includes("sup")||
+		/\bsup\b/.test(text)||
 		text.includes("good afternoon")||
 		text.includes("afternoon")||
 		text.includes("good morning")||
@@ -1530,7 +1530,7 @@ function botReply(message) {
 			+ "<br>"
             + "🏛️ Buy & Sell Lands And Buildings (Properties)"
 			+ "<br>"
-            + "🏣 Find The Best Schools, Students Propectus, Campuses Near You"
+            + "🏣 Find The Best Schools, Students Prospectus, Campuses Near You"
 			+ "<br>"
             + "🐄🌱 Buy & Sell Your Farm Produce"
 			+ "<br>"
@@ -1540,7 +1540,7 @@ function botReply(message) {
 			+ "<br>"
             + "💃 Discover The Best Fashion & Boutique, Designers Near You And Across Ghana"
 			+ "<br>"
-            + "👨‍🎓 The Best Remedial Schools & NOV/DEC Registeration, Home Teachers And Facilitators"
+            + "👨‍🎓 The Best Remedial Schools & NOV/DEC Registration, Home Teachers And Facilitators"
 			+ "<br>"
             + "⚠️ And Many More On <strong>FindMeGh.com | Market..</strong>"
 			
@@ -1566,7 +1566,7 @@ function botReply(message) {
 
             "Phone: <a href='tel:+233502423016'>+233502423016</a><br>" +
 
-            "Email: <a href='mailto:malowkofi.36@gmail.com'>malowkofi.36@gmail.com</a>"
+            "Email: <a href='mailto:maslowkofi.36@gmail.com'>maslowkofi.36@gmail.com</a>"
         );
     }
 
@@ -1578,14 +1578,14 @@ function botReply(message) {
     }
 
     /* THANK YOU */
-    else if (text.includes("thank")|| text.includes("great")|| text.includes("👍")|| text.includes("✊")|| text.includes("🙌")||text.includes("good")||text.includes("ok")) {
+    else if (text.includes("thank")|| text.includes("great")|| text.includes("👍")|| text.includes("✊")|| text.includes("🙌")||text.includes("good")||/\bok(ay)?\b/.test(text)) {
         addBotMessage("<strong>You're welcome!</strong> 😊 I'm glad you got what you were looking for..");
     }
 
     /* DEFAULT */
     else {
         addBotMessage(
-		"<strong>Oop! 🤦‍ sorry.</strong> I can't assist you with what you are looking for. Try asking me about <strong>FindMeGh</strong>, <strong>Services</strong>, <strong>Contact</strong>, or <strong>Help</strong> or try talkig to management(Tap on-<strong>Talk To Management</strong> - button)");
+		"<strong>Oops! 🤦‍ sorry.</strong> I can't assist you with what you are looking for. Try asking me about <strong>FindMeGh</strong>, <strong>Services</strong>, <strong>Contact</strong>, or <strong>Help</strong> or try talking to management(Tap on-<strong>Talk To Management</strong> - button)");
        
     }
 }
