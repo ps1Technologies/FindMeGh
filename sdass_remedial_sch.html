@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Remedial School | FindMe Market | </title>
+<title>Remedial Schools & WAEC-NOV/DEC | FindMe Market | </title>
 <link rel="icon" href="images/fm short.png" type="image/png">
 
 <style>
@@ -1534,7 +1534,7 @@ footer {
                 id="quickLocationSearch"
                 placeholder="Quick search location here"
                 aria-label="Quick search location here"
-                title="Filter market listings by town, school, service, or space to let"
+                title="Filter market listings by town, school, service, remedial schools, WAEC NOV/DEC near you"
                 autocomplete="on">
             <button
                 type="button"
@@ -1622,8 +1622,8 @@ footer {
             <div class="card-image">
 
                 <img
-                    src="images/accessories.jpg"
-                    alt="Space To Let">
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
 
             </div>
 
@@ -1641,8 +1641,8 @@ footer {
             <div class="card-image">
 
                 <img
-                    src="images/accessories.jpg"
-                    alt="Space To Let">
+                    src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
 
             </div>
 
@@ -1660,8 +1660,8 @@ footer {
             <div class="card-image">
 
                 <img
-                    src="images/accessories.jpg"
-                    alt="Space To Let">
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
 
             </div>
 
@@ -1679,8 +1679,8 @@ footer {
             <div class="card-image">
 
                 <img
-                    src="images/accessories.jpg"
-                    alt="Space To Let">
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
 
             </div>
 
@@ -1698,8 +1698,8 @@ footer {
             <div class="card-image">
 
                 <img
-                    src="images/accessories.jpg"
-                    alt="Space To Let">
+                    src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
 
             </div>
 
@@ -1717,8 +1717,8 @@ footer {
             <div class="card-image">
 
                 <img
-                    src="images/accessories.jpg"
-                    alt="Space To Let">
+                    src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
 
             </div>
 
@@ -1736,8 +1736,8 @@ footer {
             <div class="card-image">
 
                 <img
-                    src="images/accessories.jpg"
-                    alt="Space To Let">
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
 
             </div>
 
@@ -2026,6 +2026,10 @@ const modalMessage = document.getElementById("modalMessage");
 const modalCloseBtn = document.getElementById("modalCloseBtn");
 
 
+// Page to open after OK is clicked
+let pendingPage = "";
+
+
 function showCustomAlert(message) {
 
     modalMessage.textContent = message;
@@ -2039,15 +2043,26 @@ function closeCustomAlert() {
 
     customModal.classList.remove("active");
 
+    pendingPage = "";
+
 }
 
 
-// Close on button click
+// OK button: close, then open the card's page (if it has one)
 
-modalCloseBtn.addEventListener(
-    "click",
-    closeCustomAlert
-);
+modalCloseBtn.addEventListener("click", () => {
+
+    const page = pendingPage;
+
+    closeCustomAlert();
+
+    if (page) {
+
+        window.location.href = page;
+
+    }
+
+});
 
 
 // Close on clicking the dark backdrop
@@ -2122,10 +2137,15 @@ document.querySelectorAll(".card").forEach((card) => {
         card.classList.remove("hovered");
     });
 
-    card.addEventListener("click", () => {
+    card.addEventListener("click", (event) => {
+        // Hold the page back until OK is clicked
+        const link = card.closest("a[href]");
+        if (link) event.preventDefault();
+
         const secondMessage = card.querySelector("span")?.textContent?.trim() || card.dataset.category || "this item";
         const formattedMessage = /[.!?]$/.test(secondMessage) ? secondMessage : secondMessage + ".";
         showCustomAlert(formattedMessage);
+        pendingPage = link ? link.getAttribute("href") : (card.dataset.href || "");
     });
 });
 

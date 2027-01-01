@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Vanslight Enterprise document application services: passports, birth certificates, affidavits, gazette, business registration and more.">
+  <title>Vanslight Enterprise</title>
+
+
+  <style>
+    /* ===== 1. COLOURS AND FONT ===== */
+    :root {
+      --navy: #0b2150;
+      --gold: #b98a2c;
+      --gold2: #e4b95a;
+      --bg: #f5f7fb;
+      --card: #fff;
+      --ink: #18213a;
+      color-scheme: light;
+    }
+
+    /* ===== 2. GENERAL ===== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 Archivo, Arial, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold2);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    /* ===== 3. BUTTONS ===== */
+    .btn {
+      text-shadow: none;
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn.gold {
+      background: var(--gold2);
+      color: var(--navy);
+    }
+
+    /* ===== 4. NAVIGATION ===== */
+    nav {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    nav .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+      padding-block: 12px;
+    }
+
+    nav b {
+      letter-spacing: .14em;
+    }
+
+    nav a {
+      margin-left: 18px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ===== 5. HERO (TOP BANNER) ===== */
+    .hero {
+      position: relative;
+      min-height: clamp(520px, 66vw, 940px);
+      padding-block: 40px 90px;
+      overflow: hidden;
+      background: var(--navy);
+      text-align: center;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* darkens the sky so the white heading is easy to read */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(5, 20, 55, .6), rgba(5, 20, 55, .15) 45%, rgba(5, 20, 55, .2));
+    }
+
+    .hero .wrap {
+      text-shadow: 0 2px 10px rgba(5, 20, 55, .85);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(2.5rem, 11.5vw, 7rem);
+      font-weight: 900;
+      font-stretch: 105%;
+      line-height: .95;
+      letter-spacing: -.01em;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: .15em;
+      color: var(--gold2);
+      font-size: .52em;
+      letter-spacing: .16em;
+    }
+
+    .tag {
+      margin: 16px 0;
+      color: #fff;
+      font-size: clamp(1rem, 2.4vw, 1.35rem);
+      font-weight: 700;
+    }
+
+    /* ===== 6. INTRO ===== */
+    .intro {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .intro .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      padding-block: 56px;
+    }
+
+    .intro-text {
+      flex: 1 1 300px;
+      min-width: 0;
+    }
+
+    .intro h2 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .intro h2 em {
+      display: block;
+      color: var(--gold2);
+      font-style: normal;
+    }
+
+    .intro .tag {
+      color: #fff;
+    }
+
+    .intro-img {
+      flex: 0 1 340px;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 354 / 510;
+      margin: 0 auto;
+      object-fit: cover;
+      border: 5px solid var(--gold2);
+      border-radius: 180px 180px 16px 16px;
+    }
+
+    /* ===== 7. SERVICES ===== */
+    .services {
+      padding-block: 64px;
+    }
+
+    .services h2 {
+      margin: 0 0 36px;
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 22px;
+      background: var(--card);
+      border-top: 5px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(11, 33, 80, .12);
+    }
+
+    .pic {
+      height: 170px;
+      padding: 12px;
+      background: #eef1f7;
+      border-radius: 12px;
+    }
+
+    .pic img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .card h3 {
+      margin: 18px 0 8px;
+      color: var(--navy);
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .card ul {
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card li {
+      position: relative;
+      margin: 6px 0;
+      padding-left: 26px;
+    }
+
+    .card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .card .btn {
+      margin-top: auto;
+      text-align: center;
+    }
+
+    /* "Why choose us" card */
+    .card.why {
+      justify-content: center;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .card.why h3 {
+      color: var(--gold2);
+      font-size: 1.8rem;
+    }
+
+    .card.why .btn {
+      margin-top: 8px;
+      background: var(--gold2);
+      color: var(--navy);
+    }
+
+    /* ===== 8. CONTACT / FOOTER ===== */
+    footer {
+      background: var(--navy);
+      color: #fff;
+      border-top: 6px solid var(--gold);
+      text-align: center;
+    }
+
+    footer .wrap {
+      padding-block: 52px 96px;
+    }
+
+    .phone {
+      margin: 6px 0;
+      color: var(--gold2);
+      font-size: clamp(1.8rem, 7vw, 3.4rem);
+      font-weight: 900;
+      user-select: all;
+    }
+
+    .mail {
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    /* floating WhatsApp button */
+    .btn.float {
+      position: fixed;
+      right: calc(16px + env(safe-area-inset-right, 0px));
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 20;
+      background: #0f7a43;
+    }
+
+    /* ===== 9. BOUNCE ANIMATION ===== */
+    .bounce {
+      animation: bounce 2.8s ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .bounce:hover,
+    .bounce:focus-within {
+      animation-play-state: paused;
+    }
+
+    .card:nth-child(2) { --delay: .22s; }
+    .card:nth-child(3) { --delay: .44s; }
+    .card:nth-child(4) { --delay: .66s; }
+    .card:nth-child(5) { --delay: .88s; }
+    .card:nth-child(6) { --delay: 1.1s; }
+
+    @keyframes bounce {
+      0%, 55%, 100% { translate: 0 0; }
+      68%           { translate: 0 -14px; }
+      80%           { translate: 0 0; }
+      88%           { translate: 0 -6px; }
+      94%           { translate: 0 0; }
+    }
+
+    /* ===== 10. SMALL SCREENS AND ACCESSIBILITY ===== */
+    @media (max-width: 640px) {
+      .hero-img {
+        object-position: 35% center;
+      }
+    }
+
+    @media (max-width: 360px) {
+      nav a {
+        margin: 0 18px 0 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .bounce { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav>
+    <div class="wrap">
+      <b>VANSLIGHT</b>
+      <div>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ========== HERO ========== -->
+  <header class="hero">
+    <!-- PICTURE 1: top banner (wide picture) -->
+    <img class="hero-img" src="vanslight/vlb.jfif" alt="">
+
+    <div class="wrap">
+      <h1>VANSLIGHT <span>ENTERPRISE</span></h1>
+      <p class="tag">Your Trusted Document Specialists</p>
+      <a class="btn gold bounce" href="#services">See our services</a>
+    </div>
+  </header>
+
+
+  <!-- ========== INTRO ========== -->
+  <div class="intro">
+    <div class="wrap">
+      <div class="intro-text">
+        <h2>Professional <em>application services</em></h2>
+        <p class="tag">A focus on efficiency and expertise</p>
+        <a class="btn gold" href="https://wa.me/233540510244?text=Hello%20Vanslight%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+
+      <!-- PICTURE 2: traveller (tall picture) -->
+      <img class="intro-img" src="vanslight/traveller.jpg" loading="lazy" alt="traveller">
+    </div>
+  </div>
+
+
+  <!-- ========== SERVICES ========== -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>Our services</h2>
+
+      <div class="grid">
+
+        <!-- Card 1: Passport -->
+        <article class="card bounce">
+          <div class="pic">
+            <!-- PICTURE 3: passport -->
+            <img src="vanslight/passport.jpg" loading="lazy" alt="Passport applications">
+          </div>
+          <h3>Passport applications</h3>
+          <ul>
+            <li>Full application and renewal support</li>
+            <li>Guaranteed processing</li>
+            <li>Timely processing</li>
+          </ul>
+          <a class="btn" href="https://wa.me/233540510244?text=Hello%20Vanslight%2C%20I%20need%20help%20with%20passport%20applications." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <!-- Card 2: Birth certificate -->
+        <article class="card bounce">
+          <div class="pic">
+            <!-- PICTURE 4: birth certificate -->
+            <img src="vanslight/birth-certificate.jpg" loading="lazy" alt="Birth certificate applications">
+          </div>
+          <h3>Birth certificate applications</h3>
+          <ul>
+            <li>Certified official documents</li>
+            <li>Entry registration and copies</li>
+          </ul>
+          <a class="btn" href="https://wa.me/233540510244?text=Hello%20Vanslight%2C%20I%20need%20help%20with%20a%20birth%20certificate." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <!-- Card 3: Affidavit and gazette -->
+        <article class="card bounce">
+          <div class="pic">
+            <!-- PICTURE 5: affidavit and gazette -->
+            <img src="vanslight/gazette.jpg" loading="lazy" alt="Affidavit and gazette services">
+          </div>
+          <h3>Affidavit and gazette services</h3>
+          <ul>
+            <li>Legal swearing documents</li>
+            <li>Official publication assistance</li>
+          </ul>
+          <a class="btn" href="https://wa.me/233540510244?text=Hello%20Vanslight%2C%20I%20need%20help%20with%20affidavit%20and%20gazette%20services." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <!-- Card 4: Business registration -->
+        <article class="card bounce">
+          <div class="pic">
+            <!-- PICTURE 6: business certificate -->
+            <img src="vanslight/business-certificate.jpg" loading="lazy" alt="Business certificate and registration">
+          </div>
+          <h3>Business certificate and registration</h3>
+          <ul>
+            <li>Company incorporation</li>
+            <li>Business name registration</li>
+          </ul>
+          <a class="btn" href="https://wa.me/233540510244?text=Hello%20Vanslight%2C%20I%20need%20help%20with%20business%20registration." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <!-- Card 5: Other services -->
+        <article class="card bounce">
+          <div class="pic">
+            <!-- PICTURE 7: other services -->
+            <img src="vanslight/driver-licence.jpg" loading="lazy" alt="And more">
+          </div>
+          <h3>And more</h3>
+          <ul>
+            <li>Driver's licence support</li>
+            <li>Visa advisory (optional)</li>
+          </ul>
+          <a class="btn" href="https://wa.me/233540510244?text=Hello%20Vanslight%2C%20I%20need%20help%20with%20driver%27s%20licence%20or%20visa%20support." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </article>
+
+        <!-- Card 6: Why choose us -->
+        <article class="card why bounce">
+          <h3>Why choose us?</h3>
+          <ul>
+            <li>Fast and reliable</li>
+            <li>Accurate and secure</li>
+            <li>Expert guidance</li>
+          </ul>
+          <a class="btn" href="https://wa.me/233540510244?text=Hello%20Vanslight%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Start an enquiry</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== CONTACT ========== -->
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Contact us today</h2>
+      <div class="phone">+233 540510244</div>
+      <p class="mail">vanslightenterprise@gmail.com</p>
+      <p>Bekwai, Ashanti</p>
+      <a class="btn gold bounce" href="https://wa.me/233540510244?text=Hello%20Vanslight%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Message us on WhatsApp</a>
+      <p><a href="mailto:vanslightenterprise@gmail.com">Send an email</a></p>
+    </div>
+  </footer>
+
+
+  <!-- ========== FLOATING WHATSAPP BUTTON ========== -->
+  <a class="btn float bounce" href="https://wa.me/233540510244?text=Hello%20Vanslight%21" target="_blank" rel="noopener">WhatsApp</a>
+
+</body>
+
+</html>

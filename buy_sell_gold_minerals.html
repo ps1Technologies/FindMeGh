@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> Buy & Sell Gold And Minerals | FindMe Market | </title>
+<link rel="icon" href="images/fm short.png" type="image/png">
+
+<style>
+
+/* =====================================================
+   GENERAL RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    color: white;
+    background: #24211e;
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   BACKGROUND IMAGE
+===================================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    opacity: 1;
+    transform: scale(1);
+    overflow: hidden;
+
+    transition:
+        transform 2.5s cubic-bezier(.2,.8,.2,1),
+        filter 2.5s ease;
+}
+
+.background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.background.show {
+    transform: scale(1.12);
+    filter: brightness(1.15);
+}
+
+
+/* =====================================================
+   DARK OVERLAY
+===================================================== */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0,0,0,.38);
+}
+
+
+/* =====================================================
+   HEADER / DEEP GREEN NAVBAR
+===================================================== */
+
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 7%;
+    position: relative;
+    z-index: 100;
+
+    background: linear-gradient(
+        135deg,
+        #063D2E,
+        #064E3B,
+        #073B2D
+    );
+
+    border-bottom: 1px solid rgba(214,185,140,.45);
+    box-shadow: 0 5px 25px rgba(0,0,0,.25);
+    backdrop-filter: blur(12px);
+}
+
+
+/* =====================================================
+   NAVBAR BRAND GROUP AND QUICK LOCATION SEARCH
+===================================================== */
+
+.brand-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 3px;
+    flex-shrink: 0;
+    margin-left: -35px;
+}
+
+
+/* =====================================================
+   FindMe TEXT BESIDE LOGO
+===================================================== */
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: .4s ease;
+    white-space: nowrap;
+}
+
+.logo:hover {
+    letter-spacing: 5px;
+    transform: scale(1.04);
+}
+
+
+/* =====================================================
+   NAVBAR PS1 TECHNOLOGIES IMAGE
+===================================================== */
+
+.nav-logo-image {
+    width: 230px;
+    height: 70px;
+    display: block;
+    object-fit: contain;
+    object-position: left center;
+    border-radius: 5px;
+    transition: transform .3s ease;
+    flex-shrink: 0;
+}
+
+.nav-logo-image:hover {
+    transform: scale(1.04);
+}
+
+/* SMALL QUICK LOCATION SEARCH UNDER THE LOGO */
+.quick-location-search {
+    position: relative;
+    width: min(100%, 330px);
+    margin-left: -35px;
+}
+
+.quick-location-search input {
+    width: 100%;
+    height: 34px;
+    padding: 7px 34px 7px 12px;
+    border: 1px solid rgba(214,185,140,.75);
+    border-radius: 18px;
+    outline: none;
+    background: rgba(255,255,255,.96);
+    color: #183b2d;
+    font: 13px 'Segoe UI', sans-serif;
+    box-shadow: 0 2px 8px rgba(0,0,0,.16);
+}
+
+.quick-location-search input::placeholder {
+    color: #777;
+    opacity: 1;
+}
+
+.quick-location-search input:focus {
+    border-color: #FFD700;
+    box-shadow: 0 0 0 2px rgba(255,215,0,.2);
+}
+
+.quick-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #555;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+}
+
+.quick-search-clear.visible {
+    display: block;
+}
+
+.quick-search-clear:hover {
+    background: #e8eee9;
+    color: #064E3B;
+}
+
+
+/* =====================================================
+   CONTINUOUS ANIMATED NAV MESSAGE
+===================================================== */
+
+.nav-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 18px;
+    min-height: 44px;
+
+    color: #D6B98C;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    white-space: nowrap;
+    position: relative;
+
+    text-shadow:
+        0 2px 10px rgba(0,0,0,.35),
+        0 0 12px rgba(214,185,140,.25);
+}
+
+.nav-message-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: transparent;
+    padding: 0;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+
+/* MESSAGE WRAPPER */
+
+.nav-message .message-wipe {
+    display: inline-block;
+    white-space: inherit;
+
+    opacity: 0;
+    -webkit-clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0);
+
+    will-change: clip-path, opacity;
+
+    -webkit-animation: messageWipe 4.5s ease-in-out infinite;
+    animation: messageWipe 4.5s ease-in-out infinite;
+}
+
+
+/* GOLDEN UNDERLINE */
+
+.nav-message::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 85%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #D6B98C,
+        transparent
+    );
+
+    transform: translateX(-50%);
+    border-radius: 2px;
+
+    box-shadow: 0 0 10px rgba(214,185,140,.6);
+
+    animation: lineGlow 1.8s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   WIPE IN AND WIPE OUT ANIMATION
+===================================================== */
+
+@keyframes messageWipe {
+
+    0% {
+        -webkit-clip-path: inset(0 100% 0 0);
+        clip-path: inset(0 100% 0 0);
+        opacity: 0;
+    }
+
+    20% {
+        -webkit-clip-path: inset(0 0 0 0);
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+    }
+
+    65% {
+        -webkit-clip-path: inset(0 0 0 0);
+        clip-path: inset(0 0 0 0);
+        opacity: 1;
+    }
+
+    90% {
+        -webkit-clip-path: inset(0 0 0 100%);
+        clip-path: inset(0 0 0 100%);
+        opacity: 0;
+    }
+
+    100% {
+        -webkit-clip-path: inset(0 100% 0 0);
+        clip-path: inset(0 100% 0 0);
+        opacity: 0;
+    }
+
+}
+
+
+/* =====================================================
+   ANIMATED GOLD UNDERLINE
+===================================================== */
+
+@keyframes lineGlow {
+
+    0%, 100% {
+        opacity: .3;
+        width: 35%;
+    }
+
+    50% {
+        opacity: 1;
+        width: 85%;
+    }
+
+}
+
+
+/* =====================================================
+   MAIN SECTION
+===================================================== */
+
+.container {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 55px 5%;
+}
+
+
+/* =====================================================
+   MAIN HEADING
+===================================================== */
+
+.heading {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heading h1 {
+    font-size: clamp(20px, 5vw, 20px);
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+    color: yellow;
+    text-shadow: 0 5px 15px rgba(0,0,0,.4);
+}
+
+.heading p {
+    font-size: 18px;
+    color: #F4F1E6;
+    line-height: 1.7;
+    margin-bottom: 45px;
+}
+
+
+/* =====================================================
+   MODERN COLLECTION CARD CONTAINER
+===================================================== */
+
+.card-container {
+    width: 100%;
+    max-width: 1360px;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-gap: 28px;
+    gap: 28px;
+}
+
+
+/* =====================================================
+   MODERN INDIVIDUAL COLLECTION CARDS (ENLARGED)
+===================================================== */
+
+.card {
+    width: 100%;
+    min-height: 390px;
+
+    padding: 16px;
+
+    background: rgba(255,255,255,.96);
+    color: #292929;
+
+    border: 1px solid rgba(214,185,140,.65);
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    cursor: pointer;
+
+    opacity: 1;
+    transform: translateY(0) scale(1);
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,.18),
+        0 2px 5px rgba(0,0,0,.08);
+
+    transition:
+        transform .4s ease,
+        background .4s ease,
+        color .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+
+/* =====================================================
+   CARD WRITING AT THE TOP
+===================================================== */
+
+.card h2,
+.card h4 {
+    width: 100%;
+
+    font-size: clamp(16px, 1.6vw, 22px);
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+
+    margin-top: 4px;
+    margin-bottom: 8px;
+
+    text-align: center;
+
+    color: #064E3B;
+
+    transition: color .35s ease;
+}
+
+.card span {
+    width: 100%;
+
+    font-size: 13.5px;
+    font-weight: 500;
+
+    letter-spacing: .5px;
+    line-height: 1.5;
+
+    margin-bottom: 14px;
+
+    text-align: center;
+
+    color: #666;
+
+    transition: color .35s ease;
+}
+
+
+/* =====================================================
+   CARD PICTURE FRAME (ENLARGED)
+===================================================== */
+
+.card-image {
+    width: 100%;
+    height: 275px;
+
+    margin-top: auto;
+    padding: 0;
+
+    background: #e8e4df;
+
+    border: 1px solid #D6B98C;
+    border-radius: 12px;
+
+    display: block;
+
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transition:
+        transform .6s ease,
+        filter .4s ease;
+}
+
+
+/* =====================================================
+   MOUSE HOVER EFFECT - SOFT GREEN & YELLOW TEXT
+===================================================== */
+
+.card:hover,
+.card.hovered {
+    background: rgba(6,78,59,.18);
+
+    color: #FFD700;
+
+    border-color: #D6B98C;
+
+    transform: translateY(-10px) scale(1.025);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.25),
+        0 0 20px rgba(214,185,140,.25);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* CARD TEXT TURNS YELLOW ON MOUSE ENTER */
+
+.card:hover h2,
+.card:hover h4,
+.card.hovered h2,
+.card.hovered h4 {
+    color: #FFD700;
+}
+
+.card:hover span,
+.card.hovered span {
+    color: #FFD700;
+}
+
+
+/* IMAGE ZOOM ON MOUSE HOVER */
+
+.card:hover .card-image img,
+.card.hovered .card-image img {
+    transform: scale(1.12);
+    filter: brightness(1.08);
+}
+
+
+/* CLICK FEEDBACK */
+
+.card:active {
+    transform: translateY(-3px) scale(.98);
+}
+
+
+/* =====================================================
+   FOOTER - ORIGINAL
+===================================================== */
+
+footer {
+    width: 100%;
+    padding: 17px 15px;
+    text-align: center;
+
+    background: #FFD70;
+
+    border-top: 1px solid rgba(214,185,140,.5);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    box-shadow: 0 -5px 25px rgba(0,0,0,.5);
+}
+
+.footer-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.footer-brand-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: transparent;
+    padding: 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,.18);
+    transition: transform .3s ease;
+}
+
+.footer-brand-logo:hover {
+    transform: scale(1.05);
+}
+
+
+/* FOOTER LOGO */
+
+.footer-logo {
+    width: 195px;
+    height: 60px;
+    display: block;
+    object-fit: contain;
+    object-position: left center;
+    border-radius: 4px;
+    transition: transform .3s ease;
+}
+
+.footer-logo:hover {
+    transform: scale(1.04);
+}
+
+
+/* COPYRIGHT TEXT */
+
+.footer-copy {
+    color: #FFFFFF;
+    font-size: 16px;
+    letter-spacing: 1.3px;
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   CUSTOM MODAL
+===================================================== */
+
+.custom-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.custom-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.custom-modal-box {
+    background: linear-gradient(
+        135deg,
+        #1a1714,
+        #2a2520
+    );
+
+    border: 1px solid rgba(214, 185, 140, 0.4);
+    border-radius: 12px;
+
+    padding: 30px 35px;
+
+    max-width: 420px;
+    width: 90%;
+
+    text-align: center;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+
+    transform: scale(0.9) translateY(20px);
+
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+}
+
+.custom-modal-overlay.active .custom-modal-box {
+    transform: scale(1) translateY(0);
+}
+
+.custom-modal-title {
+    color: #D6B98C;
+    font-size: 16px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    text-transform: Sentencecase;
+
+    margin-bottom: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.custom-modal-title::before {
+    content: "<ps1Tech>";
+    font-size: 7px;
+}
+
+.custom-modal-message {
+    color: #f0f0f0;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.custom-modal-btn {
+    background: #D6B98C;
+    color: #1a1714;
+
+    border: none;
+    padding: 12px 35px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    border-radius: 6px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.custom-modal-btn:hover {
+    background: #e8d5b5;
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(214,185,140,0.3);
+}
+
+
+/* =====================================================
+   FINDMEGH CHATBOT - CHAT US HERE
+===================================================== */
+
+/* CHAT LAUNCHER */
+
+.chat-launcher {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    z-index: 999998;
+}
+
+
+/* =====================================================
+   CHAT US HERE LABEL - CONTINUOUS BOUNCE
+===================================================== */
+
+.chat-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 17px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,.96);
+    color: #006b35;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: .3px;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,.30);
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    animation: chatLabelBounce .65s ease-in-out infinite;
+    -webkit-animation: chatLabelBounce .65s ease-in-out infinite;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease,
+        transform .3s ease;
+}
+
+
+/* =====================================================
+   YELLOW HOVER + CONTINUOUS BOUNCE
+===================================================== */
+
+.chat-label:hover {
+    background: #FFD700;
+    color: #064E3B;
+
+    box-shadow:
+        0 8px 22px rgba(255,215,0,.45),
+        0 0 12px rgba(255,215,0,.35);
+}
+
+
+/* BOUNCE ANIMATION */
+
+@keyframes chatLabelBounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-7px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+
+    75% {
+        transform: translateY(-4px);
+    }
+
+}
+
+
+/* CHAT BUTTON */
+
+.chat-button {
+    position: relative;
+
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #008c45;
+    color: white;
+
+    font-size: 27px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,.35);
+
+    transition: transform .3s ease, background .3s ease;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-button:hover {
+    transform: scale(1.1);
+    background: #006b35;
+}
+
+
+/* CHAT WINDOW */
+
+.chat-box {
+    position: fixed;
+
+    right: 20px;
+    bottom: 90px;
+
+    width: 330px;
+    height: 450px;
+
+    max-width: calc(100vw - 30px);
+    max-height: calc(100dvh - 110px);
+
+    background: white;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,.35);
+
+    z-index: 999999;
+
+    display: none;
+    flex-direction: column;
+}
+
+.chat-box.open {
+    display: flex;
+}
+
+
+/* CHAT HEADER */
+
+.chat-header {
+    background: linear-gradient(135deg,#003b1f,#008c45);
+
+    color: white;
+
+    padding: 14px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-header-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+
+/* CHAT AVATAR */
+
+.chat-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #ffd700;
+    border: 2px solid #ffd700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+.chat-avatar img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+}
+
+
+/* CHAT TITLE */
+
+.chat-title {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.chat-status {
+    font-size: 11px;
+    opacity: .85;
+    margin-top: 3px;
+}
+
+.chat-close {
+    background: none;
+    border: none;
+
+    color: white;
+
+    font-size: 25px;
+    cursor: pointer;
+    line-height: 1;
+
+    padding: 2px 4px;
+    flex-shrink: 0;
+}
+
+
+/* CHAT MESSAGES */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+
+    padding: 14px;
+
+    overflow-y: auto;
+
+    background: #f5f5f5;
+}
+
+.bot-message {
+    background: white;
+    color: #222;
+
+    padding: 10px 12px;
+
+    border-radius: 14px 14px 14px 4px;
+
+    margin-bottom: 10px;
+
+    width: fit-content;
+    max-width: 82%;
+
+    font-size: 13px;
+    line-height: 1.45;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.08);
+
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    background: #008c45;
+    color: white;
+
+    padding: 10px 12px;
+
+    border-radius: 14px 14px 4px 14px;
+
+    margin: 0 0 10px auto;
+
+    width: fit-content;
+    max-width: 82%;
+
+    font-size: 13px;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* QUICK REPLIES */
+
+.quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    padding: 8px 10px;
+
+    background: white;
+    border-top: 1px solid #eee;
+}
+
+.quick-replies button {
+    border: 1px solid #008c45;
+
+    background: white;
+    color: #008c45;
+
+    border-radius: 20px;
+
+    padding: 6px 10px;
+
+    font-size: 11px;
+    cursor: pointer;
+
+    transition: background .2s ease, color .2s ease;
+}
+
+.quick-replies button:hover {
+    background: #008c45;
+    color: white;
+}
+
+
+/* WHATSAPP LINK */
+.chat-whatsapp-link {
+    display: inline-block;
+    background: #25D366;
+    color: white !important;
+    padding: 8px 14px;
+    border-radius: 20px;
+    text-decoration: none !important;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+
+/* INPUT AREA */
+
+.chat-input-area {
+    display: flex;
+    flex-shrink: 0;
+
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.chat-input {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    padding: 12px;
+
+    font-size: 13px;
+
+    width: auto;
+
+    background: white;
+    color: #222;
+
+    border-radius: 0;
+
+    font-family: Arial, sans-serif;
+}
+
+.chat-send {
+    width: 50px;
+    flex-shrink: 0;
+
+    border: none;
+
+    background: #008c45;
+    color: white;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: background .2s ease;
+
+    padding: 0;
+}
+
+.chat-send:hover {
+    background: #006b35;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVENESS
+===================================================== */
+
+@media(max-width: 900px) {
+
+    .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 860px;
+        grid-gap: 22px;
+        gap: 22px;
+    }
+
+    .card {
+        min-height: 370px;
+    }
+
+    .card-image {
+        height: 255px;
+    }
+
+    header {
+        padding: 14px 5%;
+    }
+
+    .brand {
+        gap: 3px;
+        margin-left: -20px;
+    }
+
+    .logo {
+        font-size: 26px;
+        letter-spacing: 4px;
+    }
+
+    .nav-logo-image {
+        width: 180px;
+        height: 58px;
+    }
+
+    .nav-message {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVENESS
+===================================================== */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 12px 5%;
+        flex-wrap: wrap;
+    }
+
+    .brand-column {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .brand {
+        gap: 2px;
+        margin-left: -10px;
+    }
+
+    .quick-location-search {
+        width: min(100%, 280px);
+        margin-left: -10px;
+    }
+
+    .logo {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    .nav-logo-image {
+        width: 145px;
+        height: 48px;
+    }
+
+    .nav-message {
+        width: 100%;
+        order: 3;
+        margin-top: 10px;
+
+        font-size: 12px;
+        letter-spacing: 1.5px;
+
+        white-space: normal;
+        text-align: center;
+
+        padding: 8px 10px;
+    }
+
+    .container {
+        padding: 50px 5%;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        grid-gap: 20px;
+        gap: 20px;
+    }
+
+    .card {
+        min-height: 390px;
+        padding: 16px;
+    }
+
+    .card-image {
+        width: 100%;
+        height: 270px;
+    }
+
+    .heading h1 {
+        letter-spacing: 3px;
+    }
+
+    .heading p {
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    footer {
+        padding: 13px 10px;
+        gap: 7px;
+    }
+
+    .footer-brand-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .footer-logo {
+        width: 175px;
+        height: 52px;
+    }
+
+    .footer-copy {
+        font-size: 10px;
+        letter-spacing: .8px;
+    }
+
+    .custom-modal-box {
+        padding: 25px 20px;
+    }
+
+    .custom-modal-title {
+        font-size: 16px;
+    }
+
+    .custom-modal-message {
+        font-size: 14px;
+    }
+
+
+    /* MOBILE CHAT LAUNCHER */
+
+    .chat-launcher {
+        right: 12px;
+        bottom: 12px;
+        gap: 8px;
+    }
+
+    .chat-label {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .chat-button {
+        width: 52px;
+        height: 52px;
+        font-size: 23px;
+    }
+
+    .chat-box {
+        right: 10px;
+        bottom: 75px;
+
+        width: calc(100vw - 20px);
+        height: 430px;
+
+        max-height: calc(100dvh - 90px);
+
+        border-radius: 16px;
+    }
+
+    .chat-avatar {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .chat-title {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL MOBILE DEVICES
+===================================================== */
+
+@media(max-width: 380px) {
+
+    .brand-column {
+        width: 100%;
+    }
+
+    .brand {
+        gap: 2px;
+        margin-left: -8px;
+    }
+
+    .quick-location-search {
+        width: min(100%, 250px);
+        margin-left: -8px;
+    }
+
+    .logo {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .nav-logo-image {
+        width: 120px;
+        height: 42px;
+    }
+
+    .nav-message {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+        letter-spacing: 2px;
+    }
+
+    .card {
+        min-height: 360px;
+        padding: 12px 10px 10px;
+    }
+
+    .card h2,
+    .card h4 {
+        font-size: 15px;
+    }
+
+    .card-image {
+        height: 240px;
+    }
+
+    .footer-copy {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    .chat-label {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .chat-box {
+        height: 400px;
+    }
+
+    .chat-header {
+        padding: 11px;
+    }
+
+    .chat-messages {
+        padding: 10px;
+    }
+
+    .chat-avatar {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .chat-title {
+        font-size: 12px;
+    }
+
+    .chat-status {
+        font-size: 10px;
+    }
+
+}
+
+
+/* Card spacing for older phone browsers without CSS Grid */
+@supports not (display: grid) {
+
+    .card-container .card {
+        margin-bottom: 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND IMAGE
+===================================================== -->
+
+<div class="background" id="background">
+
+    <img
+        src="CustomersCardBG/buy and sell gold and mineral-card.JPEG"
+        alt="FindMe Market">
+
+</div>
+
+<div class="overlay"></div>
+
+
+<!-- =====================================================
+     HEADER / NAVBAR
+===================================================== -->
+
+<header>
+
+    <div class="brand-column">
+
+        <div class="brand">
+
+            <img
+                src="images/ps1tech_logo_white_transparent.png"
+                alt="ps1Technologies"
+                class="nav-logo-image">
+
+            <div class="logo"><h5>FindMeGh | Market</h5></div>
+
+        </div>
+
+        <!-- QUICK LOCATION SEARCH -->
+        <div class="quick-location-search">
+            <input
+                type="search"
+                id="quickLocationSearch"
+                placeholder="Quick search location here"
+                aria-label="Quick search location here"
+                title="Filter market listings by town, buy and sell gold and other minerals near you and across Ghana"
+                autocomplete="on">
+            <button
+                type="button"
+                class="quick-search-clear"
+                id="quickSearchClear"
+                aria-label="Clear location search"
+                title="Clear the location search filter">×</button>
+        </div>
+
+    </div>
+
+
+    <div
+        class="nav-message"
+        id="navMessage"
+        aria-live="polite"
+        aria-label="Kindly Make Your Choice Of Services">
+
+        <img
+            src="images/fm short.png"
+            alt="FindMeGh"
+            class="nav-message-logo">
+
+        <span class="message-wipe">
+            Kindly Make Your Choice Of Service(s).
+        </span>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="container">
+
+    <div class="heading" id="heading">
+
+        <h1>Discover Best Gold-Minerals To Buy Or Sell - Near You And Across Ghana | FindMe Market</h1>
+
+        <p>
+            🚚Connecting People, Places &
+            Opportunities Across Ghana
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         COLLECTION CARDS
+    ================================================== -->
+
+    <section class="card-container" id="collections">
+
+
+         <!-- SPACE TO LET -->
+
+        <div class="card" data-category="Space To Let" title="Space To Let — Available listing space on FindMe Market">
+
+            <h2>Space To Let</h2>
+
+            <span>Space To Let</span>
+
+            <div class="card-image">
+
+                <img
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
+
+            </div>
+
+        </div>
+
+
+        <!-- SPACE TO LET -->
+
+        <div class="card" data-category="Space To Let" title="Space To Let — Available listing space on FindMe Market">
+
+            <h2>Space To Let</h2>
+
+            <span>Space To Let</span>
+
+            <div class="card-image">
+
+                <img
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
+
+            </div>
+
+        </div>
+
+
+        <!-- SPACE TO LET -->
+
+        <div class="card" data-category="Space To Let" title="Space To Let — Available listing space on FindMe Market">
+
+            <h2>Space To Let</h2>
+
+            <span>Space To Let</span>
+
+            <div class="card-image">
+
+                <img
+                    src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
+
+            </div>
+
+        </div>
+
+
+        <!-- SPACE TO LET -->
+
+        <div class="card" data-category="Space To Let" title="Space To Let — Available listing space on FindMe Market">
+
+            <h2>Space To Let</h2>
+
+            <span>Space To Let</span>
+
+            <div class="card-image">
+
+                <img
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
+
+            </div>
+
+        </div>
+
+
+        <!-- SPACE TO LET -->
+
+        <div class="card" data-category="Space To Let" title="Space To Let — Available listing space on FindMe Market">
+
+            <h2>Space To Let</h2>
+
+            <span>Space To Let</span>
+
+            <div class="card-image">
+
+                <img
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
+
+            </div>
+
+        </div>
+
+
+        <!-- SPACE TO LET -->
+
+        <div class="card" data-category="Space To Let" title="Space To Let — Available listing space on FindMe Market">
+
+            <h2>Space To Let</h2>
+
+            <span>Space To Let</span>
+
+            <div class="card-image">
+
+                <img
+                    src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
+
+            </div>
+
+        </div>
+
+
+        <!-- SPACE TO LET -->
+
+        <div class="card" data-category="Space To Let" title="Space To Let — Available listing space on FindMe Market">
+
+            <h2>Space To Let</h2>
+
+            <span>Space To Let</span>
+
+            <div class="card-image">
+
+                <img
+                    src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
+
+            </div>
+
+        </div>
+
+
+        <!-- SPACE TO LET -->
+
+        <div class="card" data-category="Space To Let" title="Space To Let — Available listing space on FindMe Market">
+
+            <h2>Space To Let</h2>
+
+            <span>Space To Let</span>
+
+            <div class="card-image">
+
+                <img
+                     src="CustomersCardBG/full transparent-customerspace.PNG"
+                    alt="FindMeGh">
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER - ORIGINAL CONTENT
+===================================================== -->
+
+<footer id="contact">
+
+    <div class="footer-logos">
+        <img
+            src="images/fm short.png"
+            alt="FindMeGh"
+            class="footer-brand-logo">
+
+        <img
+            src="images/ps1tech_logo_white_transparent.png"
+            alt="PS1Technologies"
+            class="footer-logo">
+    </div>
+
+    <p class="footer-copy">
+        <u>© 2026 FindMeGh | Market | All Rights Reserved</u>
+    </p>
+
+</footer>
+
+
+<!-- =====================================================
+     CUSTOM MODAL HTML
+===================================================== -->
+
+<div class="custom-modal-overlay" id="customModal">
+
+    <div class="custom-modal-box">
+
+        <div class="custom-modal-title">
+          FindMe Market Says..Thank You For Choosing This Service
+        </div>
+
+        <div
+            class="custom-modal-message"
+            id="modalMessage">
+        </div>
+
+        <button
+            class="custom-modal-btn"
+            id="modalCloseBtn"
+            title="Close this confirmation dialog">
+
+            OK
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FINDMEGH CHATBOT HTML
+===================================================== -->
+
+<!-- CHAT LAUNCHER -->
+
+<div class="chat-launcher">
+
+    <span
+        class="chat-label"
+        onclick="toggleChat()"
+        title="Open the FindMeGh Assistant chat window">
+
+        Chat Us Here
+
+    </span>
+
+    <button
+        class="chat-button"
+        id="chatButton"
+        onclick="toggleChat()"
+        aria-label="Open chat"
+        title="Chat with FindMeGh Assistant">
+
+        💬
+
+    </button>
+
+</div>
+
+
+<!-- CHAT WINDOW -->
+
+<div class="chat-box" id="chatBox">
+
+
+    <!-- CHAT HEADER -->
+
+    <div class="chat-header" title="FindMeGh Assistant header">
+
+        <div class="chat-header-left">
+
+            <div class="chat-avatar" title="FindMeGh Assistant avatar">
+
+                <img
+                    src="images/kofiS.png"
+                    alt="FindMeGh Assistant"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML='👤';">
+
+            </div>
+
+            <div>
+
+                <div class="chat-title">
+
+                    FindMeGh Assistant
+
+                    <br>
+
+                    <span style="font-size:10px;font-weight:normal;opacity:0.9;">
+
+                        Powered by ps1Technologies
+
+                    </span>
+
+                </div>
+
+                <div class="chat-status" title="Assistant availability status">
+
+                    ● Online • Ready to help
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="chat-close"
+            onclick="toggleChat()"
+            aria-label="Close chat"
+            title="Close chat window">
+
+            ×
+
+        </button>
+
+    </div>
+
+
+    <!-- CHAT MESSAGES -->
+
+    <div class="chat-messages" id="chatMessages" title="Chat conversation history">
+
+        <div class="bot-message">
+
+           👋 Hello! good day, Welcome to <strong>FindMeGh | Market Platform.</strong>
+            <br><br>
+            I am your virtual assistant. How can I help you today?
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK REPLIES -->
+
+    <div class="quick-replies">
+
+        <button
+                onclick="quickMessage('What is FindMeGh?')">
+
+                FindMeGh
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('What services do you offer?')">
+
+                Services
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('How can I contact you?')">
+
+                Contact
+
+            </button>
+
+
+            <button
+                onclick="quickMessage('Help')">
+
+                Help
+
+            </button>
+			
+            <button
+            onclick="quickMessage('Talk to management')">
+
+            Talk To Management
+			
+        </button>
+
+    </div>
+
+
+    <!-- CHAT INPUT -->
+
+    <div class="chat-input-area">
+
+        <input
+            type="text"
+            id="chatInput"
+            class="chat-input"
+            placeholder="Type a message..."
+            title="Type your question for FindMeGH Assistant and press Enter"
+            autocomplete="off"
+            onkeydown="handleEnter(event)">
+
+        <button
+            class="chat-send"
+            onclick="sendMessage()"
+            aria-label="Send message"
+            title="Send message">
+
+            ➤
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   NAV MESSAGE
+   CSS ANIMATION STARTS AUTOMATICALLY
+===================================================== */
+
+// The message is already in the HTML.
+// No JavaScript animation trigger is required.
+
+
+/* =====================================================
+   BACKGROUND POP ANIMATION AFTER 20 SECONDS
+===================================================== */
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        document.getElementById("background")
+            .classList.add("show");
+
+    }, 20000);
+
+});
+
+
+/* =====================================================
+   CUSTOM MODAL LOGIC
+===================================================== */
+
+const customModal = document.getElementById("customModal");
+
+const modalMessage = document.getElementById("modalMessage");
+
+const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+
+// Page to open after OK is clicked
+let pendingPage = "";
+
+
+function showCustomAlert(message) {
+
+    modalMessage.textContent = message;
+
+    customModal.classList.add("active");
+
+}
+
+
+function closeCustomAlert() {
+
+    customModal.classList.remove("active");
+
+    pendingPage = "";
+
+}
+
+
+// OK button: close, then open the card's page (if it has one)
+
+modalCloseBtn.addEventListener("click", () => {
+
+    const page = pendingPage;
+
+    closeCustomAlert();
+
+    if (page) {
+
+        window.location.href = page;
+
+    }
+
+});
+
+
+// Close on clicking the dark backdrop
+
+customModal.addEventListener("click", (e) => {
+
+    if (e.target === customModal) {
+
+        closeCustomAlert();
+
+    }
+
+});
+
+
+// Close on Escape key
+
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "Escape") {
+
+        closeCustomAlert();
+
+    }
+
+});
+
+
+/* =====================================================
+   QUICK LOCATION SEARCH - FILTER MARKET CARDS
+===================================================== */
+
+const quickLocationSearch = document.getElementById("quickLocationSearch");
+const quickSearchClear = document.getElementById("quickSearchClear");
+const marketCards = document.querySelectorAll("#collections .card");
+
+function filterMarketCards() {
+    const query = quickLocationSearch.value.trim().toLowerCase();
+    quickSearchClear.classList.toggle("visible", query.length > 0);
+
+    marketCards.forEach((card) => {
+        const searchableText = [
+            card.textContent,
+            card.dataset.category || "",
+            card.dataset.location || "",
+            card.dataset.search || ""
+        ].join(" ").toLowerCase();
+
+        card.style.display = searchableText.includes(query) ? "flex" : "none";
+    });
+}
+
+quickLocationSearch.addEventListener("input", filterMarketCards);
+
+quickSearchClear.addEventListener("click", () => {
+    quickLocationSearch.value = "";
+    filterMarketCards();
+    quickLocationSearch.focus();
+});
+
+
+/* =====================================================
+   CARD HOVER, CLICK & CHATBOT LOGIC
+===================================================== */
+
+document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+        card.classList.add("hovered");
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.classList.remove("hovered");
+    });
+
+    card.addEventListener("click", (event) => {
+        // Hold the page back until OK is clicked
+        const link = card.closest("a[href]");
+        if (link) event.preventDefault();
+
+        const secondMessage = card.querySelector("span")?.textContent?.trim() || card.dataset.category || "this item";
+        const formattedMessage = /[.!?]$/.test(secondMessage) ? secondMessage : secondMessage + ".";
+        showCustomAlert(formattedMessage);
+        pendingPage = link ? link.getAttribute("href") : (card.dataset.href || "");
+    });
+});
+
+/* =====================================================
+   OPEN / CLOSE CHAT
+===================================================== */
+function toggleChat() {
+    const chatBox = document.getElementById("chatBox");
+
+    if (chatBox.style.display === "flex") {
+        chatBox.style.display = "none";
+    } else {
+        chatBox.style.display = "flex";
+        document.getElementById("chatInput").focus();
+        scrollChat();
+    }
+}
+
+/* =====================================================
+   SEND MESSAGE
+===================================================== */
+function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
+
+    if (message === "") return;
+
+    addUserMessage(message);
+    input.value = "";
+
+    setTimeout(function() {
+        botReply(message);
+    }, 500);
+}
+
+/* =====================================================
+   ENTER KEY
+===================================================== */
+function handleEnter(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendMessage();
+    }
+}
+
+/* =====================================================
+   USER MESSAGE
+===================================================== */
+function addUserMessage(message) {
+    const messages = document.getElementById("chatMessages");
+    const div = document.createElement("div");
+
+    div.className = "user-message";
+    div.textContent = message;
+
+    messages.appendChild(div);
+    scrollChat();
+}
+
+/* =====================================================
+   BOT MESSAGE
+===================================================== */
+function addBotMessage(message) {
+    const messages = document.getElementById("chatMessages");
+    const div = document.createElement("div");
+
+    div.className = "bot-message";
+    div.innerHTML = message;
+
+    messages.appendChild(div);
+    scrollChat();
+}
+
+/* =====================================================
+   WHATSAPP HUMAN SUPPORT
+===================================================== */
+const chatWhatsAppNumber = "233248711112";
+
+let lastUserQuestion = "";
+
+function wantsHuman(text) {
+    const words = [
+        "person",
+        "human",
+        "agent",
+        "someone",
+        "staff",
+        "support",
+        "whatsapp",
+        "talk to",
+        "speak to",
+        "chat with"
+    ];
+
+    return words.some(function(word) {
+        return text.includes(word);
+    });
+}
+
+/* WHATSAPP SUPPORT LINK */
+function humanChatLink() {
+    const text = lastUserQuestion
+        ? "Hello, I was chatting on FindMeGH.com. My question: " + lastUserQuestion
+        : "Hello, I was chatting on FindMeGH.com and I would like to talk to someone.";
+
+    return "https://wa.me/" +
+        chatWhatsAppNumber +
+        "?text=" +
+        encodeURIComponent(text);
+}
+
+/* =====================================================
+   FINDMEGH BOT RESPONSES
+===================================================== */
+function botReply(message) {
+    const text = message.toLowerCase();
+
+    /* TALK TO A PERSON */
+    if (wantsHuman(text)) {
+        addBotMessage(
+             "<strong>Sure!</strong> 😊 You can talk directly to our team on WhatsApp."
+            + "<br><br>"
+            + "<a href='" + humanChatLink() + "' "
+            + "target='_blank' rel='noopener noreferrer' "
+            + "class='chat-whatsapp-link'>"
+            + "💬 Chat on WhatsApp"
+            + "</a>"
+        );
+
+        return;
+    }
+
+    lastUserQuestion = message;
+
+    /* GREETINGS */
+    if (
+        text.includes("hello")||
+        /\bhi\b/.test(text) ||
+        text.includes("hey")||
+		/\bsup\b/.test(text)||
+		text.includes("good afternoon")||
+		text.includes("afternoon")||
+		text.includes("good morning")||
+		text.includes("morning")||
+		text.includes("good day")||
+		text.includes("good evening")||
+		text.includes("evening")||
+		text.includes("👋")||
+		text.includes("buddy")
+    ) {
+        addBotMessage(
+            "👋 Hello! good day, Welcome to <strong>FindMeGh | Market Platform.</strong>"
+            + "<br><br>"
+            + "I am your virtual assistant. How can I help you today?"
+        );
+    }
+
+    /* ABOUT FINDMEGH */
+    else if (
+        text.includes("findmegh")||
+		text.includes("findmegh.com")||
+		text.includes("findme")||
+		text.includes("findme market")||
+		text.includes("about")||
+		text.includes("who are you")||
+        text.includes("what is findmegh")
+            ) 
+	{
+        addBotMessage(
+            "<strong><u>FindMeGh | Market</u></strong> is a Ghanaian marketplace platform."
+            + "<br><br>"
+            + "We connect people, places, businesses and opportunities across Ghana."
+            + "<br><br>"
+            + "Our aim is to make discovering and promoting goods and services across Ghana - making it easier and faster to <strong> Find.</strong>"
+        );
+    }
+
+    /* MARKETPLACE SERVICES */
+    else if (
+        text.includes("service") ||
+        text.includes("services") ||
+        text.includes("marketplace") ||
+        text.includes("offer") ||
+        text.includes("category") ||
+        text.includes("categories")
+           ) 
+	
+	{
+        addBotMessage(
+            "Here are some services you can explore on <strong><u>FindMeGh | Market:</u></strong>"
+            + "<br><br>"
+            + "🛒 General Market Promo"
+            + "<br>"
+            + "🏦 Financial Institutions"
+            + "<br>"
+            + "💇 Beauty / Salon"
+            + "<br>"
+            + "🏨 Hotels and Hostels"
+            + "<br>"
+            + "📄 Passports & Birth Certificates"
+            + "<br>"
+            + "🏢 Registry Services"
+			+ "<br>"
+            + "🛺 🚘 Buy & Sell Cars and Keke (Pragyia)"
+			+ "<br>"
+            + "🏗️ Find Contractors"
+			+ "<br>"
+            + "🏛️ Buy & Sell Lands And Buildings (Properties)"
+			+ "<br>"
+            + "🏣 Find The Best Schools, Students Prospectus, Campuses Near You"
+			+ "<br>"
+            + "🐄🌱 Buy & Sell Your Farm Produce"
+			+ "<br>"
+            + "👨‍🔧 Locate Mechanic & Car Spraying Shops"
+			+ "<br>"
+            + "‍‍👨‍⚕️ Explore Job Offers, Employment and Employees"
+			+ "<br>"
+            + "💃 Discover The Best Fashion & Boutique, Designers Near You And Across Ghana"
+			+ "<br>"
+            + "👨‍🎓 The Best Remedial Schools & NOV/DEC Registration, Home Teachers And Facilitators"
+			+ "<br>"
+            + "⚠️ And Many More On <strong>FindMeGh.com | Market..</strong>"
+			
+        );
+    }
+
+    /* CONTACT */
+    else if (
+        text.includes("contact") ||
+        text.includes("phone") ||
+        text.includes("email") ||
+        text.includes("reach") ||
+		text.includes("📞")
+        ) 
+	
+	{
+        addBotMessage(
+            "📞 You can contact us through our Contact Us section:<br><br>" +
+
+            "WhatsApp: <a href='https://wa.me/233248711112' target='_blank' rel='noopener noreferrer'>+233248711112</a><br>" +
+
+            "WhatsApp: <a href='https://wa.me/233240395111' target='_blank' rel='noopener noreferrer'>+233240395111</a><br>" +
+
+            "Phone: <a href='tel:+233502423016'>+233502423016</a><br>" +
+
+            "Email: <a href='mailto:maslowkofi.36@gmail.com'>maslowkofi.36@gmail.com</a>"
+        );
+    }
+
+    /* HELP */
+    else if (text.includes("help")) {
+        addBotMessage(
+            "I can help you learn about <strong><u>FindMeGh | Market,</u></strong> our services and how to navigate the website. You can also ask to speak with the management."
+        );
+    }
+
+    /* THANK YOU */
+    else if (text.includes("thank")|| text.includes("great")|| text.includes("👍")|| text.includes("✊")|| text.includes("🙌")||text.includes("good")||/\bok(ay)?\b/.test(text)) {
+        addBotMessage("<strong>You're welcome!</strong> 😊 I'm glad you got what you were looking for..");
+    }
+
+    /* DEFAULT */
+    else {
+        addBotMessage(
+		"<strong>Oops! 🤦‍ sorry.</strong> I can't assist you with what you are looking for. Try asking me about <strong>FindMeGh</strong>, <strong>Services</strong>, <strong>Contact</strong>, or <strong>Help</strong> or try talking to management(Tap on-<strong>Talk To Management</strong> - button)");
+       
+    }
+}
+
+/* =====================================================
+   QUICK MESSAGE
+===================================================== */
+function quickMessage(message) {
+    const input = document.getElementById("chatInput");
+    input.value = message;
+    sendMessage();
+}
+
+/* =====================================================
+   SCROLL CHAT TO BOTTOM
+===================================================== */
+function scrollChat() {
+    const messages = document.getElementById("chatMessages");
+    messages.scrollTop = messages.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
